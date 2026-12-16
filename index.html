@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://www.googleapis.com https://accounts.google.com https://oauth2.googleapis.com; frame-src https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Elshall Claude Edition</title>
-<meta name="description" content="Elshall Claude Edition — برنامج محاسبي ومخزني لمحلات الدهانات"><meta name="application-name" content="Elshall Claude Edition"><link rel="manifest" href="manifest.webmanifest?v=claude-edition-4"><meta name="theme-color" content="#050505">
+<meta name="description" content="Elshall Claude Edition — برنامج محاسبي ومخزني لمحلات الدهانات"><meta name="application-name" content="Elshall Claude Edition"><link rel="manifest" href="manifest.webmanifest?v=claude-edition-5"><meta name="theme-color" content="#050505">
 <link rel="icon" href="icons/favicon.ico?v=claude-edition-1" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=claude-edition-1"><link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png?v=claude-edition-1"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=claude-edition-1">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Elshall Claude Edition"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -59,8 +59,8 @@ details{background:var(--cd);border:1px solid var(--ln);border-radius:var(--r);p
 html,body{height:100%;margin:0;overflow:hidden}
 body{font-family:Cairo,"Noto Sans Arabic",Tahoma,"Segoe UI",sans-serif;font-size:15px}
 .app{height:100dvh;display:grid;grid-template-rows:auto 1fr auto;overflow:hidden}
-header.top{position:static;min-height:calc(58px + var(--sat));padding:var(--sat) 12px 0;display:flex;align-items:center;gap:10px;background:var(--iv);border:0;flex-wrap:nowrap}
-.top h1{margin:0;flex:1;font-size:21px;font-weight:800;color:var(--ch);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.top .dt{font-size:13px;color:var(--gy)}
+header.top{position:static;box-sizing:border-box;min-height:calc(74px + var(--sat));padding:calc(var(--sat) + 14px) 12px 8px;display:flex;align-items:center;gap:10px;background:var(--iv);border:0;flex-wrap:nowrap}
+.top h1{margin:0;flex:1;font-size:21px;font-weight:800;color:var(--ch);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.top .dt{font-size:15px;font-weight:700;color:#ead9ae;white-space:nowrap}
 .top svg.lg{border-radius:9px;flex:none}
 .ib{width:48px;height:48px;border:0;border-radius:12px;background:#1b1814;display:grid;place-items:center;color:var(--ch);cursor:pointer;flex:none}
 .ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -271,8 +271,8 @@ nav.bar.open .drawer-handle span{background:var(--gd2)}
 .actbox{max-height:calc(var(--vvh) - 34px - var(--sab) - 8px)}
 .save-status{bottom:calc(44px + var(--sab))}
 @media(max-width:700px){
- header.top{min-height:calc(52px + var(--sat));padding-inline:10px;gap:8px}
- .top h1{font-size:19px}.top .dt{font-size:11.5px;white-space:nowrap}.top .lg{width:30px;height:30px}.ib{width:44px;height:44px}
+ header.top{min-height:calc(68px + var(--sat));padding:calc(var(--sat) + 14px) 10px 8px;gap:8px}
+ .top h1{font-size:19px}.top .dt{font-size:14px;font-weight:700;color:#ead9ae;white-space:nowrap}.top .lg{width:30px;height:30px}.ib{width:44px;height:44px}
  main#m{padding:6px 10px calc(42px + var(--sab))}
  main#m:has(>.home-grid){overflow:hidden;padding:6px 10px calc(40px + var(--sab))}
  .home-grid{height:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:8px}
@@ -286,7 +286,7 @@ nav.bar.open .drawer-handle span{background:var(--gd2)}
  .subs{padding-bottom:12px}.sub{min-height:50px}
 }
 @media(max-width:700px) and (max-height:760px){
- header.top{min-height:calc(48px + var(--sat))}.top h1{font-size:17px}.top .dt{display:none}.ib{width:40px;height:40px}
+ header.top{min-height:calc(60px + var(--sat));padding-top:calc(var(--sat) + 10px)}.top h1{font-size:17px}.top .dt{font-size:12.5px}.ib{width:40px;height:40px}
  main#m:has(>.home-grid){padding:5px 8px calc(38px + var(--sab))}.home-grid{gap:6px}
  .home-grid .gate{padding:7px 8px;gap:2px;border-radius:12px}
  .home-grid .chip{width:30px;height:30px;border-radius:9px}.home-grid .chip svg{width:17px;height:17px}
@@ -295,6 +295,13 @@ nav.bar.open .drawer-handle span{background:var(--gd2)}
  .home-grid .lbl{font-size:10.5px}.home-grid .caps{font-size:10px}
 }
 @media(max-width:350px){.top .dt{display:none}.home-grid .g-name{font-size:15px}.home-grid .g-desc{font-size:11.5px}}
+
+/* PWA مثبت على آيفون: الترويسة أسفل شريط الحالة دائمًا حتى لو رجع env بصفر */
+@media(display-mode:standalone) and (max-width:700px){
+ @supports(-webkit-touch-callout:none){
+  header.top{padding-top:calc(max(var(--sat),59px) + 14px);min-height:calc(68px + max(var(--sat),59px))}
+ }
+}
 </style></head><body>
 <nav id="nav" hidden></nav><div class="app"><header class="top" id="top"></header><main id="m"></main><nav class="bar" id="bottomDrawer" aria-label="درج الرئيسية والصوت والاهتزاز"><button class="drawer-handle" id="drawerHandle" type="button" aria-expanded="false" aria-label="اسحب لفوق لفتح الرئيسية والصوت والاهتزاز"><span></span></button><button class="bt rp" id="bHome" type="button">الرئيسية<small>كل البوابات</small></button><button class="bt rp" id="bSound" type="button" aria-pressed="true">الصوت<small>يعمل</small></button><button class="bt rp" id="bHaptic" type="button" aria-pressed="true">الاهتزاز<small>يعمل</small></button></nav></div><div class="back" id="back"></div><section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle"></section><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
