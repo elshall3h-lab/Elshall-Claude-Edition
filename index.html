@@ -1,5 +1,5 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Elshall Claude Edition</title>
-<meta name="description" content="Elshall Claude Edition — برنامج محاسبي ومخزني لمحلات الدهانات"><meta name="application-name" content="Elshall Claude Edition"><link rel="manifest" href="manifest.webmanifest?v=claude-edition-1"><meta name="theme-color" content="#050505">
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://www.googleapis.com https://accounts.google.com https://oauth2.googleapis.com; frame-src https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Elshall Claude Edition</title>
+<meta name="description" content="Elshall Claude Edition — برنامج محاسبي ومخزني لمحلات الدهانات"><meta name="application-name" content="Elshall Claude Edition"><link rel="manifest" href="manifest.webmanifest?v=claude-edition-2"><meta name="theme-color" content="#050505">
 <link rel="icon" href="icons/favicon.ico?v=claude-edition-1" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=claude-edition-1"><link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png?v=claude-edition-1"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=claude-edition-1">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Elshall Claude Edition"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -251,70 +251,6 @@ nav.bar{margin:0;max-width:none;width:100%;overflow:visible;padding-bottom:calc(
 .ph-grid,.ph-card{min-width:0;max-width:100%}
 .ph-card>img{max-width:100%}
 .wrap{max-width:100%;overflow-x:auto}
-
-/* ===== شاشة كاملة على الفون + سحّاب زراير سفلي ثابت ===== */
-:root:root:root{--vvh:100dvh}
-.app{height:var(--vvh);grid-template-rows:auto minmax(0,1fr) auto}
-main#m{min-height:0;scroll-padding-bottom:18px}
-nav.bar{flex:none;box-shadow:0 -8px 24px rgba(0,0,0,.38);border-top:2px solid var(--gd);background:#100e0c}
-nav.bar .bt{background:#1b1814;border:1.5px solid var(--ln);box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
-nav.bar #bHome{border-color:var(--gd);color:var(--gd2)}
-.sheet{max-height:calc(var(--vvh) - var(--bar) - var(--sab) - var(--sat) - 52px)}
-.actbox{max-height:calc(var(--vvh) - var(--bar) - var(--sab) - 8px)}
-@media(max-width:700px){
- :root:root:root{--bar:58px}
- header.top{min-height:calc(52px + var(--sat));padding-inline:10px;gap:8px}
- .top h1{font-size:19px}.top .dt{font-size:11.5px;white-space:nowrap}.top svg.lg{width:30px;height:30px}.ib{width:44px;height:44px}
- main#m{padding:6px 10px 14px}
- main#m:has(>.home-grid){overflow:hidden;padding:6px 10px 8px}
- .home-grid{height:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:8px}
- .home-grid .gate{min-height:0;height:100%;padding:9px 10px;gap:4px;border-radius:14px;overflow:hidden}
- .home-grid .g-head{gap:8px;min-width:0}.home-grid .chip{width:36px;height:36px;border-radius:10px}.home-grid .chip svg{width:20px;height:20px}
- .home-grid .g-name{font-size:16px;line-height:1.2;min-width:0}
- .home-grid .g-desc{font-size:12px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
- .home-grid .live{gap:3px;min-height:0}.home-grid .v,.home-grid .spark{height:18px}.home-grid .meter,.home-grid .split{height:8px;margin-bottom:4px}
- .home-grid .lbl{font-size:11.5px;line-height:1.2}.home-grid .caps{font-size:11px}
- nav.bar{gap:7px;padding:5px 8px calc(5px + var(--sab))}
- nav.bar .bt{min-height:48px;font-size:14px;border-radius:11px}nav.bar .bt small{font-size:11px}
- .subs{padding-bottom:12px}.sub{min-height:50px}
-}
-@media(max-width:700px) and (max-height:720px){
- :root:root:root{--bar:54px}
- header.top{min-height:calc(48px + var(--sat))}.top h1{font-size:17px}.top .dt{display:none}.ib{width:40px;height:40px}
- main#m:has(>.home-grid){padding:5px 8px 6px}.home-grid{gap:6px}
- .home-grid .gate{padding:7px 8px;gap:2px;border-radius:12px}
- .home-grid .chip{width:30px;height:30px;border-radius:9px}.home-grid .chip svg{width:17px;height:17px}
- .home-grid .g-name{font-size:14.5px}.home-grid .g-desc{font-size:11px;line-height:1.2;-webkit-line-clamp:1}
- .home-grid .v,.home-grid .spark{height:13px}.home-grid .meter,.home-grid .split{height:6px;margin-bottom:2px}
- .home-grid .lbl{font-size:10.5px}.home-grid .caps{font-size:10px}
- nav.bar .bt{min-height:44px;font-size:13px}nav.bar .bt small{font-size:10.5px}
-}
-@media(max-width:350px){.top .dt{display:none}.home-grid .g-name{font-size:15px}.home-grid .g-desc{font-size:11.5px}}
-
-/* ===== درج سفلي بسحّاب صغير: الرئيسية / الصوت / الاهتزاز ===== */
-:root:root:root{--bar:34px;--drawer-h:98px}
-.app{grid-template-rows:auto minmax(0,1fr)}
-main#m{padding-bottom:calc(42px + var(--sab))}
-nav.bar{position:fixed;inset-inline:0;bottom:0;z-index:45;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:34px 52px;gap:7px;min-height:0;height:calc(var(--drawer-h) + var(--sab));padding:0 8px calc(6px + var(--sab));transform:translateY(calc(100% - 34px - var(--sab)));transition:transform .24s ease;border-radius:18px 18px 0 0;touch-action:none}
-nav.bar.open{transform:none}
-.drawer-handle{grid-column:1/-1;height:34px;border:0;background:transparent;display:grid;place-items:center;cursor:grab;touch-action:none;padding:0}
-.drawer-handle:active{cursor:grabbing}
-.drawer-handle span{display:block;width:58px;height:6px;border-radius:99px;background:var(--gd);box-shadow:0 0 0 4px rgba(212,174,85,.14),0 2px 8px rgba(0,0,0,.35)}
-nav.bar.open .drawer-handle span{background:var(--gd2)}
-.save-status{bottom:calc(44px + var(--sab))}
-@media(max-width:700px){
- :root:root:root{--bar:34px;--drawer-h:96px}
- main#m{padding-bottom:calc(42px + var(--sab))}
- main#m:has(>.home-grid){padding-bottom:calc(40px + var(--sab))}
- nav.bar{grid-template-rows:34px 48px;padding-inline:8px}
- nav.bar .bt{min-height:48px}
-}
-@media(max-width:700px) and (max-height:720px){
- :root:root:root{--bar:32px;--drawer-h:88px}
- nav.bar{grid-template-rows:32px 44px;transform:translateY(calc(100% - 32px - var(--sab)))}
- .drawer-handle{height:32px}
- main#m:has(>.home-grid){padding-bottom:calc(38px + var(--sab))}
-}
 </style></head><body>
 <nav id="nav" hidden></nav><div class="app"><header class="top" id="top"></header><main id="m"></main><nav class="bar" id="bottomDrawer" aria-label="درج الرئيسية والصوت والاهتزاز"><button class="drawer-handle" id="drawerHandle" type="button" aria-expanded="false" aria-label="اسحب لفوق لفتح الرئيسية والصوت والاهتزاز"><span></span></button><button class="bt rp" id="bHome" type="button">الرئيسية<small>كل البوابات</small></button><button class="bt rp" id="bSound" type="button" aria-pressed="true">الصوت<small>يعمل</small></button><button class="bt rp" id="bHaptic" type="button" aria-pressed="true">الاهتزاز<small>يعمل</small></button></nav></div><div class="back" id="back"></div><section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle"></section><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -734,7 +670,7 @@ const save=()=>{Features.ensure(db);Eng.ens(db);const snapshot=JSON.parse(JSON.s
   const rec=await ElshallStorage.write(snapshot,null,__storageRevision);__storageRevision=rec.revision;
   try{localStorage.setItem(K+'_meta',JSON.stringify({savedAt:rec.savedAt,checksum:rec.checksum,storage:'indexeddb',revision:rec.revision}))}catch(e){}
   return rec;
- }).then(rec=>{__saveError=null;__saveStatus('');return rec}).catch(e=>{__saveError=e;__saveStatus('فشل حفظ البيانات: '+(e.message||e)+' — لا تغلق البرنامج، خذ نسخة احتياطية وحاول مرة أخرى.',true);throw e}).finally(()=>{if(window.__savePromise===job)__savePending=false});
+ }).then(rec=>{__saveError=null;__saveStatus('');if(window.__driveOnSave&&!window.__driveSuppress)try{window.__driveOnSave(rec)}catch(e){}return rec}).catch(e=>{__saveError=e;__saveStatus('فشل حفظ البيانات: '+(e.message||e)+' — لا تغلق البرنامج، خذ نسخة احتياطية وحاول مرة أخرى.',true);throw e}).finally(()=>{if(window.__savePromise===job)__savePending=false});
  window.__savePromise=job;__saveChain=job;return job};
 window.saveAsync=save;
 window.__storageReady=(async()=>{try{
@@ -977,7 +913,7 @@ async function vsave(){const snap=__snap();try{await __op('voucher-save',async()
 const v={date,kind:VK,party:VK=='exp'||VK=='xfer'?null:+$('#vp').value||null,amount:p($('#va').value),note:$('#vn').value.trim().slice(0,500),tr:VK=='xfer'?1:+$('#vt').value||1,from:VK=='xfer'?+$('#vf').value:0,to:VK=='xfer'?+$('#vt2').value:0};
 Eng.postVoucher(db,v);await __persistOrRollback(snap);vou('تم الترحيل: سند رقم '+v.no)})}catch(e){const el=$('#er');if(el)el.textContent=e.message;else alert(e.message)}}
 async function vcancel(no){if(!confirm('إلغاء السند بقيد عكسي؟'))return;const snap=__snap();try{await __op('cancel-voucher-'+no,async()=>{Eng.cancelVoucher(db,db.vouchers.find(v=>v.no==no));await __persistOrRollback(snap)})}catch(e){alert(e.message)}vou()}
-function bak(){$('#m').innerHTML=`<h3>نسخة احتياطية</h3><p>البيانات الأساسية محفوظة في IndexedDB مع نسخة سابقة للاستعادة عند التلف. النسخة تشمل الحسابات وعروض الأسعار وصور الفواتير. نزّل ملف النسخة واحفظه خارج الجهاز.</p><div class=row><button class=btn onclick="bakPrepare()">تجهيز النسخة</button><button class="btn s" onclick="bakDownload()">تنزيل ملف النسخة</button><label class="btn s" style="display:inline-flex;align-items:center;cursor:pointer">استعادة من ملف<input type=file accept=".json,application/json" style="display:none" onchange="bakFile(this)"></label><button class="btn s" onclick="bakRestore()">استعادة من النص الملصوق</button></div><textarea id=bt rows=6 style="width:100%" placeholder="نص النسخة الاحتياطية"></textarea><p id=bm></p>`}
+function bak(){$('#m').innerHTML=`<h3>نسخة احتياطية</h3><p>البيانات الأساسية محفوظة في IndexedDB مع نسخة سابقة للاستعادة عند التلف. النسخة تشمل الحسابات وعروض الأسعار وصور الفواتير. نزّل ملف النسخة واحفظه خارج الجهاز.</p><div class=row><button class=btn onclick="bakPrepare()">تجهيز النسخة</button><button class="btn s" onclick="bakDownload()">تنزيل ملف النسخة</button><label class="btn s" style="display:inline-flex;align-items:center;cursor:pointer">استعادة من ملف<input type=file accept=".json,application/json" style="display:none" onchange="bakFile(this)"></label><button class="btn s" onclick="bakRestore()">استعادة من النص الملصوق</button></div><textarea id=bt rows=6 style="width:100%" placeholder="نص النسخة الاحتياطية"></textarea><p id=bm></p><div id=drivePanel></div>`;if(window.driveRender)setTimeout(driveRender,0)}
 async function bakPrepare(){try{await save();const text=JSON.stringify(db);const v=Features.validateBackup(JSON.parse(text));$('#bt').value=text;$('#bm').className='ok';$('#bm').textContent=`تم تجهيز نسخة سليمة: ${v.items} صنف، ${v.invoices} فاتورة، ${v.quotes} عرض سعر، ${v.photos} صورة`;return text}catch(e){$('#bm').className='err';$('#bm').textContent=e.message;throw e}}
 async function bakDownload(){try{const text=await bakPrepare();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download='elshall-backup-'+today()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(a.href)},1500)}catch(e){}}
 async function bakFile(input){const fl=input.files&&input.files[0];if(!fl)return;try{
@@ -1145,7 +1081,7 @@ function set(){const s=ST(),m=multiOn();$('#m').innerHTML=`<h3>بيانات ال
 <h3>المستخدمون والصلاحيات</h3><p style="color:var(--gy)">الحماية على مستوى شاشات وإجراءات البرنامج، وبيانات المتصفح نفسها غير مشفّرة. الرمز الجديد 6–8 أرقام ويُحفظ بملح عشوائي وPBKDF2 عند توفر WebCrypto. الأدوار: مدير (كل شيء)، محاسب، كاشير (بيع وعروض وعملاء وسندات ومرتجع بيع)، أمين مخزن (أصناف ومخزون وشراء وصور).</p>
 <div class=row><label>الاسم<input id=un></label><label>الدور<select id=ur>${Object.entries(ROLES).map(([k,v])=>`<option value=${k}>${v[1]}`).join('')}</select></label><label>الرمز (6–8 أرقام)<input id=up type=password inputmode=numeric style="width:100px"></label><button class=btn onclick="uAdd()">إضافة مستخدم</button></div>
 <div class=wrap><table><tr><th>المستخدم<th>الدور<th></tr>${db.users.map(u=>`<tr><td>${esc(u.name)}<td>${ROLES[u.role][1]}<td><button class="btn s" onclick="uDel(${u.id})">حذف</button></tr>`).join('')}</table></div>
-<div class=row style="margin-top:8px"><label style="flex-direction:row;align-items:center;gap:6px"><input type=checkbox ${s.multi?'checked':''} onchange="multiToggle(this.checked)">تفعيل تعدد المستخدمين (يطلب الدخول عند فتح البرنامج)</label></div><span id=um class=err></span>`}
+<div class=row style="margin-top:8px"><label style="flex-direction:row;align-items:center;gap:6px"><input type=checkbox ${s.multi?'checked':''} onchange="multiToggle(this.checked)">تفعيل تعدد المستخدمين (يطلب الدخول عند فتح البرنامج)</label></div><span id=um class=err></span><div id=drivePanel></div>`;if(window.driveRender)setTimeout(driveRender,0)}
 async function setSave(){const snap=__snap();try{requireAction('settings');db.settings={...ST(),name:$('#sn2').value.trim().slice(0,300)||'ELSHALL',phone:$('#sp2').value.trim().slice(0,60),addr:$('#sa2').value.trim().slice(0,500),tax:$('#st2').value.trim().slice(0,60)};await __persistOrRollback(snap);$('#sm').textContent='تم الحفظ'}catch(e){$('#sm').className='err';$('#sm').textContent=e.message}}
 async function lockSet(){const snap=__snap();try{requireAction('settings');Eng.setLock(db,norm($('#lk').value));await __persistOrRollback(snap);$('#lm').className='ok';$('#lm').textContent=db.lockDate?'الفترة مقفلة حتى '+db.lockDate:'لا توجد فترة مقفلة'}catch(e){$('#lm').className='err';$('#lm').textContent=e.message}}
 async function lockOff(){if(!confirm('إعادة فتح كل الفترات تسمح بالتعديل على الماضي. متابعة؟'))return;const snap=__snap();try{requireAction('settings');Eng.setLock(db,'');await __persistOrRollback(snap);set()}catch(e){alert(e.message)}}
@@ -1573,7 +1509,7 @@ function viz(d){const lbl=d.l?`<div class="lbl ${d.w?'warn':''}">${esc(d.l)}</di
  return`<div class="v tg">${d.a.map(x=>`<i class="sw ${x?'on':''}"></i>`).join('')}</div>${lbl}`}
 
 /* ---- الشاشات الجديدة: الرئيسية والصوت ---- */
-window.home=()=>{$('#m').innerHTML='<div class="grid home-grid">'+GATES.map((g,i)=>visible(g).length?`<button class="gate rp" type="button" data-g="${i}" aria-haspopup="dialog" style="--acc:${g.c}"><span class="g-head"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true">${g.i}</svg></span><span class="g-name">${g.n}</span></span><span class="g-desc">${g.d}</span><span class="live">${viz(live(i))}</span></button>`:'').join('')+'</div>'};
+window.home=()=>{$('#m').innerHTML='<div class="grid">'+GATES.map((g,i)=>visible(g).length?`<button class="gate rp" type="button" data-g="${i}" aria-haspopup="dialog" style="--acc:${g.c}"><span class="g-head"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true">${g.i}</svg></span><span class="g-name">${g.n}</span></span><span class="g-desc">${g.d}</span><span class="live">${viz(live(i))}</span></button>`:'').join('')+'</div>'};
 window.pref=()=>{$('#m').innerHTML=['sound','haptic'].map(p=>`<button class="gate rp" style="min-height:0;margin-bottom:10px;width:100%;flex-direction:row;justify-content:space-between;align-items:center;--acc:var(--gd)" type="button" data-p="${p}"><span><b>${p==='sound'?'صوت النقر':'الاهتزاز'}</b><br><small style="color:var(--gy)">${prefs[p]?'يعمل':'مكتوم'}</small></span><i class="sw ${prefs[p]?'on':''}"></i></button>`).join('')};
 
 /* ---- الشريط العلوي ---- */
@@ -1624,20 +1560,6 @@ document.addEventListener('click',async ev=>{
 },true);
 backEl.addEventListener('click',closeSheet);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
-
-/* ارتفاع الشاشة المرئية فعليًا: الشريط السفلي يفضل فوق لوحة مفاتيح iOS */
-(()=>{const vv=window.visualViewport;if(!vv)return;const fit=()=>document.documentElement.style.setProperty('--vvh',Math.round(vv.height)+'px');fit();vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit);window.addEventListener('orientationchange',()=>setTimeout(fit,120))})();
-document.addEventListener('focusin',e=>{if(e.target.matches('input,select,textarea'))setTimeout(()=>e.target.scrollIntoView({block:'center',behavior:'smooth'}),280)});
-
-/* درج سفلي: سحب لفوق للفتح، سحب لتحت أو ضغط للإغلاق */
-(()=>{const d=$('#bottomDrawer'),h=$('#drawerHandle');if(!d||!h)return;let y0=null,dy=0,moved=false;
- const setOpen=o=>{d.classList.toggle('open',o);h.setAttribute('aria-expanded',o);h.setAttribute('aria-label',o?'اسحب لتحت أو اضغط لإغلاق الدرج':'اسحب لفوق لفتح الرئيسية والصوت والاهتزاز');d.style.transform=''};
- h.addEventListener('pointerdown',e=>{y0=e.clientY;dy=0;moved=false;h.setPointerCapture&&h.setPointerCapture(e.pointerId)});
- h.addEventListener('pointermove',e=>{if(y0===null)return;dy=e.clientY-y0;if(Math.abs(dy)>5)moved=true;const open=d.classList.contains('open');const base=open?0:d.offsetHeight-34;const next=Math.max(0,Math.min(d.offsetHeight-34,base+dy));d.style.transition='none';d.style.transform='translateY('+next+'px)'});
- const end=()=>{if(y0===null)return;d.style.transition='';if(dy<-24)setOpen(true);else if(dy>24)setOpen(false);else if(!moved)setOpen(!d.classList.contains('open'));else setOpen(d.classList.contains('open'));y0=null;dy=0};
- h.addEventListener('pointerup',end);h.addEventListener('pointercancel',end);
- d.addEventListener('click',e=>{if(e.target.closest('.bt'))setTimeout(()=>setOpen(false),80)});
- window.__drawer={setOpen,isOpen:()=>d.classList.contains('open')}})();
 $('#bHome').addEventListener('click',()=>{closeSheet();tab='home';msg='';go();buzz(8);tick('tap')});
 $('#bSound').addEventListener('click',()=>{prefs.sound=!prefs.sound;savePrefs();tick('tap');sync();if(tab==='home'||tab==='pref')go()});
 $('#bHaptic').addEventListener('click',()=>{prefs.haptic=!prefs.haptic;savePrefs();buzz(12);sync();if(tab==='home'||tab==='pref')go()});
@@ -1726,6 +1648,309 @@ window.phSaveMeta=async()=>{if(!PH.edit)return;const snap=__snap();try{Features.
 window.phView=id=>{const p=db.invoicePhotos.find(x=>x.id===id);if(!p)return;let el=$('#act');if(!el){document.body.insertAdjacentHTML('beforeend','<div id=act class=actbg><div class=actbox></div></div>');el=$('#act')}const src=/^data:image\/(jpeg|png|webp);base64,/.test(p.dataUrl||'')?p.dataUrl:'';el.firstChild.innerHTML=`<h3>${esc(p.title||'صورة فاتورة')}</h3><img src="${src}" style="width:100%;max-height:70dvh;object-fit:contain;border-radius:10px"><p>${esc(p.note||'')}</p><button class=btn onclick="closeAct()">إغلاق</button>`;el.classList.add('on')};
 window.phDelete=async id=>{if(!confirm('حذف صورة الفاتورة نهائيًا؟'))return;const snap=__snap();try{requireAction('photoDelete');Features.deletePhoto(db,id);await __persistOrRollback(snap);if(window.__ui)__ui.toast('تم حذف الصورة','ok');photos()}catch(e){alert(e.message)}};
 })();
+/* ===== النسخ التلقائي على Google Drive — Elshall Claude Edition [ECL] =====
+   صلاحية واحدة أضيق ما يمكن: drive.file (الملفات التي ينشئها التطبيق فقط).
+   لا Client ID ولا سر مدمج: يُدخل محمد Client ID من إعدادات Google Cloud الخاصة به.
+   التوكن في الذاكرة فقط ولا يُحفظ؛ الإعدادات والمسار في localStorage منفصلة عن بيانات الحسابات. */
+const ElshallDrive=(()=>{
+'use strict';
+const SCOPE='https://www.googleapis.com/auth/drive.file';
+const CFG_KEY='elshall_drive_config_v1';
+const MARK='ECL';
+const FOLDER_NAME='Elshall Claude Edition - نسخ احتياطية [ECL]';
+const INDEX_NAME='ECL-INDEX-README.txt';
+const FOLDER_MIME='application/vnd.google-apps.folder';
+const DEBOUNCE_MS=15000;
+const INDEX_TEXT=[
+ 'Elshall Claude Edition — نسخ احتياطية [ECL]','',
+ 'الرمز المميز: ECL',
+ 'المسار: Google Drive / '+FOLDER_NAME+' / ECL-backup-YYYY-MM-DD-HHmm.json','',
+ 'هذه الملفات نسخ احتياطية تلقائية من برنامج حسابات Elshall Claude Edition (نسخة Claude المطوّرة).',
+ 'كل ملف ECL-backup-*.json نسخة كاملة: حسابات وأصناف وفواتير وعروض أسعار وصور فواتير.',
+ 'ملفات ECL-safety-before-restore-*.json نسخة أمان تلقائية قبل أي استعادة.',
+ 'لا تعدّل هذه الملفات يدويًا. الاستعادة من داخل البرنامج: النسخ الاحتياطي ← Google Drive ← استعادة.',
+ 'صلاحية التطبيق drive.file: يرى فقط الملفات التي أنشأها بنفسه، ولا يرى باقي ملفات Drive.'
+].join('\n');
+const pad=n=>String(n).padStart(2,'0');
+function stamp(d){d=d||new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'-'+pad(d.getHours())+pad(d.getMinutes())}
+function dayKey(d){d=d||new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function fileName(kind,d){return kind==='safety'?'ECL-safety-before-restore-'+stamp(d)+'.json':'ECL-backup-'+stamp(d)+'.json'}
+function validClientId(v){return /^[0-9A-Za-z_-]+\.apps\.googleusercontent\.com$/.test(String(v||'').trim())}
+function fnv(text){let h=2166136261;for(let i=0;i<text.length;i++){h^=text.charCodeAt(i);h=Math.imul(h,16777619)}return 'fnv-'+(h>>>0).toString(16).padStart(8,'0')+'-'+text.length}
+async function hashText(text){
+ try{const C=(typeof crypto!=='undefined'&&crypto.subtle)?crypto:null;
+  if(C){const b=await C.subtle.digest('SHA-256',new TextEncoder().encode(text));
+   return 'sha256-'+[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')+'-'+text.length}
+ }catch(e){}
+ return fnv(text);
+}
+/* مجدول نقي قابل للاختبار: تهدئة + منع تكرار + إعادة تشغيل إن وصل تغيير أثناء الرفع */
+function createScheduler(run,delay,setT,clearT){
+ setT=setT||setTimeout;clearT=clearT||clearTimeout;
+ let timer=null,busy=false,queued=false;
+ async function fire(){timer=null;if(busy){queued=true;return}busy=true;
+  try{await run()}catch(e){}finally{busy=false;if(queued){queued=false;timer=setT(fire,delay)}}}
+ return{
+  schedule(){if(busy){queued=true;return}if(timer)clearT(timer);timer=setT(fire,delay)},
+  now(){if(timer){clearT(timer);timer=null}return fire()},
+  get busy(){return busy},get queued(){return queued},get armed(){return !!timer}
+ };
+}
+function driveQueryName(name){return "name = '"+String(name).replace(/\\/g,'\\\\').replace(/'/g,"\\'")+"'"}
+/* عميل Drive API قابل للحقن بمحاكاة fetch في الاختبارات */
+function createClient(deps){
+ const fetchFn=deps.fetch,getToken=deps.getToken;
+ async function api(url,opts){
+  opts=opts||{};const token=await getToken(!!opts.interactive);
+  if(!token){const e=Error('يلزم تسجيل دخول Google أولًا');e.code='DRIVE_NO_TOKEN';throw e}
+  const headers=Object.assign({},opts.headers||{},{Authorization:'Bearer '+token});
+  let res;
+  try{res=await fetchFn(url,{method:opts.method||'GET',headers,body:opts.body})}
+  catch(e){const err=Error('لا يوجد اتصال بالإنترنت أو تعذّر الوصول إلى Google Drive؛ بياناتك المحلية محفوظة وسيُعاد النسخ عند عودة الاتصال');err.code='DRIVE_OFFLINE';err.cause=e;throw err}
+  if(res.status===401){if(deps.onAuthError)deps.onAuthError();const e=Error('انتهت جلسة Google؛ سجّل الدخول من جديد لإكمال النسخ. بياناتك المحلية لم تتأثر');e.code='DRIVE_AUTH';throw e}
+  if(!res.ok){let detail='';try{const j=await res.clone().json();detail=(j.error&&j.error.message)||''}catch(e){}
+   const err=Error('رفض Google Drive الطلب ('+res.status+')'+(detail?': '+detail:''));err.code='DRIVE_HTTP_'+res.status;throw err}
+  return res;
+ }
+ async function apiJson(url,opts){const r=await api(url,opts);return r.json()}
+ async function findFolder(interactive){
+  const q=encodeURIComponent(driveQueryName(FOLDER_NAME)+" and mimeType = '"+FOLDER_MIME+"' and trashed = false");
+  const j=await apiJson('https://www.googleapis.com/drive/v3/files?q='+q+'&fields=files(id,name)&pageSize=5',{interactive});
+  return (j.files&&j.files[0])||null;
+ }
+ async function createFolder(interactive){
+  return apiJson('https://www.googleapis.com/drive/v3/files?fields=id,name',{interactive,method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({name:FOLDER_NAME,mimeType:FOLDER_MIME,description:'نسخ احتياطية تلقائية من برنامج Elshall Claude Edition [ECL]'})});
+ }
+ async function uploadText(folderId,name,text,mime,description,interactive){
+  const meta={name,parents:[folderId],mimeType:mime,description:description||''};
+  const bytes=new TextEncoder().encode(text);
+  if(bytes.length<=4*1024*1024){
+   const boundary='ecl-'+Math.random().toString(36).slice(2)+Date.now().toString(36);
+   const body='--'+boundary+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+JSON.stringify(meta)+
+    '\r\n--'+boundary+'\r\nContent-Type: '+mime+'; charset=UTF-8\r\n\r\n'+text+'\r\n--'+boundary+'--';
+   return apiJson('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name,size,createdTime',
+    {interactive,method:'POST',headers:{'Content-Type':'multipart/related; boundary='+boundary},body});
+  }
+  /* رفع قابل للاستئناف للنسخ الكبيرة (صور كثيرة) */
+  const start=await api('https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&fields=id,name,size,createdTime',
+   {interactive,method:'POST',headers:{'Content-Type':'application/json','X-Upload-Content-Type':mime,'X-Upload-Content-Length':String(bytes.length)},body:JSON.stringify(meta)});
+  const session=start.headers&&start.headers.get?start.headers.get('Location'):null;
+  if(!session)throw Error('لم يبدأ Google Drive جلسة الرفع الكبيرة');
+  const CH=4*1024*1024;let last=null;
+  for(let off=0;off<bytes.length;off+=CH){
+   const part=bytes.subarray(off,Math.min(bytes.length,off+CH));
+   const token=await getToken(!!interactive);
+   let res;try{res=await fetchFn(session,{method:'PUT',headers:{Authorization:'Bearer '+token,'Content-Length':String(part.length),'Content-Range':'bytes '+off+'-'+(off+part.length-1)+'/'+bytes.length},body:part})}
+   catch(e){const err=Error('انقطع الاتصال أثناء رفع النسخة الكبيرة؛ بياناتك المحلية محفوظة وسيُعاد النسخ لاحقًا');err.code='DRIVE_OFFLINE';throw err}
+   if(res.status===401){if(deps.onAuthError)deps.onAuthError();const e=Error('انتهت جلسة Google أثناء الرفع؛ سجّل الدخول من جديد');e.code='DRIVE_AUTH';throw e}
+   if(res.status===308)continue;
+   if(!res.ok)throw Error('فشل رفع النسخة إلى Google Drive ('+res.status+')');
+   last=await res.json();
+  }
+  if(!last)throw Error('لم يؤكد Google Drive اكتمال الرفع');
+  return last;
+ }
+ async function ensureIndex(folderId,interactive){
+  const q=encodeURIComponent(driveQueryName(INDEX_NAME)+" and '"+folderId+"' in parents and trashed = false");
+  const j=await apiJson('https://www.googleapis.com/drive/v3/files?q='+q+'&fields=files(id,name)&pageSize=1',{interactive});
+  if(j.files&&j.files[0])return j.files[0];
+  return uploadText(folderId,INDEX_NAME,INDEX_TEXT,'text/plain','فهرس ووصف نسخ Elshall Claude Edition [ECL]',interactive);
+ }
+ async function listBackups(folderId,interactive){
+  const q=encodeURIComponent("'"+folderId+"' in parents and trashed = false and name contains 'ECL-'");
+  const j=await apiJson('https://www.googleapis.com/drive/v3/files?q='+q+'&fields=files(id,name,size,createdTime,modifiedTime)&orderBy=createdTime desc&pageSize=30',{interactive});
+  return (j.files||[]).filter(f=>/^ECL-(backup|safety-before-restore)-.*\.json$/.test(f.name));
+ }
+ async function downloadText(fileId,interactive){
+  const r=await api('https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(fileId)+'?alt=media',{interactive});
+  return r.text();
+ }
+ return{api,apiJson,findFolder,createFolder,uploadText,ensureIndex,listBackups,downloadText};
+}
+return{SCOPE,CFG_KEY,MARK,FOLDER_NAME,INDEX_NAME,INDEX_TEXT,DEBOUNCE_MS,stamp,dayKey,fileName,validClientId,hashText,createScheduler,createClient};
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports=ElshallDrive;
+
+/* ===== ربط الواجهة (متصفح فقط) ===== */
+if(typeof window!=='undefined'&&typeof document!=='undefined'){
+(function(){
+'use strict';
+const D=ElshallDrive;
+let cfg=loadCfg(),token=null,tokenExp=0,tokenClient=null,gisLoading=null,busy=false,lastError='',files=[],candidate=null,restoring=false;
+function loadCfg(){try{return Object.assign({clientId:'',enabled:false,folderId:'',folderName:'',lastBackupAt:'',lastFile:'',lastHash:'',lastDaily:'',pending:false},JSON.parse(localStorage.getItem(D.CFG_KEY)||'{}'))}catch(e){return{clientId:'',enabled:false,folderId:'',folderName:'',lastBackupAt:'',lastFile:'',lastHash:'',lastDaily:'',pending:false}}}
+function saveCfg(){try{localStorage.setItem(D.CFG_KEY,JSON.stringify(cfg))}catch(e){}}
+function online(){return typeof navigator==='undefined'||navigator.onLine!==false}
+function statusText(){
+ if(!cfg.clientId)return 'غير مفعّل بعد: أدخل Google Client ID من إعدادات Google Cloud الخاصة بك (الخطوات في ملف GOOGLE-DRIVE-SETUP-AR.md).';
+ if(!cfg.enabled)return 'موقوف. فعّل النسخ التلقائي وسجّل دخول Google.';
+ if(busy)return 'جارٍ النسخ إلى Google Drive…';
+ if(lastError)return lastError;
+ if(cfg.pending&&!online())return 'في انتظار الإنترنت: توجد تغييرات لم تُنسخ بعد، وبياناتك المحلية محفوظة.';
+ if(cfg.pending)return 'توجد تغييرات في انتظار النسخ التلقائي.';
+ if(cfg.lastBackupAt)return 'آخر نسخة ناجحة: '+new Date(cfg.lastBackupAt).toLocaleString('ar-EG')+(cfg.lastFile?' — '+cfg.lastFile:'');
+ return 'مفعّل، ولم تُرفع نسخة بعد.';
+}
+function loadGis(){
+ if(window.google&&google.accounts&&google.accounts.oauth2)return Promise.resolve();
+ if(gisLoading)return gisLoading;
+ gisLoading=new Promise((ok,no)=>{const s=document.createElement('script');
+  s.src='https://accounts.google.com/gsi/client';s.async=true;s.defer=true;
+  s.onload=()=>ok();s.onerror=()=>{gisLoading=null;no(Error('تعذّر تحميل تسجيل دخول Google؛ تحقق من الإنترنت'))};
+  document.head.appendChild(s)});
+ return gisLoading;
+}
+function requestToken(interactive){
+ if(token&&Date.now()<tokenExp-30000)return Promise.resolve(token);
+ if(!cfg.clientId)return Promise.reject(Object.assign(Error('أدخل Google Client ID أولًا'),{code:'DRIVE_NO_CLIENT'}));
+ if(!D.validClientId(cfg.clientId))return Promise.reject(Error('صيغة Client ID غير صحيحة؛ يجب أن ينتهي بـ .apps.googleusercontent.com'));
+ return loadGis().then(()=>new Promise((ok,no)=>{
+  tokenClient=google.accounts.oauth2.initTokenClient({client_id:cfg.clientId,scope:D.SCOPE,
+   callback:r=>{if(r&&r.access_token){token=r.access_token;tokenExp=Date.now()+((r.expires_in||3600)*1000);ok(token)}
+    else no(Object.assign(Error('لم يكتمل تسجيل دخول Google'),{code:'DRIVE_AUTH'}))},
+   error_callback:e=>no(Object.assign(Error(interactive?'لم يكتمل تسجيل دخول Google أو أُلغي':'جلسة Google غير متاحة تلقائيًا؛ اضغط «تسجيل دخول Google»'),{code:'DRIVE_AUTH',detail:e}))});
+  tokenClient.requestAccessToken({prompt:interactive?'':'none'});
+ }));
+}
+const client=D.createClient({fetch:(...a)=>fetch(...a),getToken:interactive=>requestToken(interactive),
+ onAuthError:()=>{token=null;tokenExp=0}});
+async function ensureFolder(interactive){
+ if(cfg.folderId){
+  try{const f=await client.apiJson('https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(cfg.folderId)+'?fields=id,name,trashed',{interactive});
+   if(f&&f.id&&!f.trashed){cfg.folderName=f.name||D.FOLDER_NAME;saveCfg();await client.ensureIndex(cfg.folderId,interactive);return cfg.folderId}
+  }catch(e){if(e.code==='DRIVE_AUTH'||e.code==='DRIVE_OFFLINE')throw e;cfg.folderId='';saveCfg()}
+ }
+ let folder=await client.findFolder(interactive);
+ if(!folder)folder=await client.createFolder(interactive);
+ cfg.folderId=folder.id;cfg.folderName=folder.name||D.FOLDER_NAME;saveCfg();
+ await client.ensureIndex(cfg.folderId,interactive);
+ return cfg.folderId;
+}
+async function backupNow(opts){
+ opts=opts||{};
+ if(!cfg.clientId||!cfg.enabled){if(opts.manual)throw Error('فعّل النسخ التلقائي وأدخل Client ID أولًا');return{skipped:'disabled'}}
+ if(!online()){cfg.pending=true;saveCfg();render();if(opts.manual)throw Error('لا يوجد إنترنت الآن؛ ستُنسخ التغييرات تلقائيًا عند عودة الاتصال');return{skipped:'offline'}}
+ if(busy)return{skipped:'busy'};
+ busy=true;lastError='';render();
+ try{
+  window.__driveSuppress=true;try{await save()}finally{window.__driveSuppress=false} /* تأكد أن آخر تغيير محفوظ محليًا قبل النسخ */
+  const text=JSON.stringify(db);
+  Features.validateBackup(JSON.parse(text));
+  const hash=await D.hashText(text);
+  if(!opts.force&&hash===cfg.lastHash){cfg.pending=false;cfg.lastDaily=D.dayKey();saveCfg();return{skipped:'unchanged'}}
+  const folderId=await ensureFolder(!!opts.interactive);
+  const name=D.fileName(opts.kind);
+  const up=await client.uploadText(folderId,name,text,'application/json',
+   'نسخة احتياطية [ECL] من برنامج Elshall Claude Edition — '+new Date().toLocaleString('ar-EG'),!!opts.interactive);
+  cfg.lastBackupAt=new Date().toISOString();cfg.lastFile=up.name||name;cfg.lastHash=hash;
+  cfg.pending=false;cfg.lastDaily=D.dayKey();saveCfg();
+  if(window.__ui)__ui.toast('تم النسخ إلى Google Drive: '+cfg.lastFile,'ok');
+  return{ok:true,file:cfg.lastFile,id:up.id};
+ }catch(e){
+  cfg.pending=true;saveCfg();lastError=e.message||String(e);
+  if(opts.manual)throw e;
+  return{error:lastError};
+ }finally{busy=false;render()}
+}
+const scheduler=D.createScheduler(()=>backupNow({reason:'change'}),D.DEBOUNCE_MS);
+function schedule(){if(!cfg.enabled||!cfg.clientId)return;cfg.pending=true;saveCfg();scheduler.schedule();render()}
+window.__driveOnSave=function(){schedule()};
+window.addEventListener('online',()=>{if(cfg.enabled&&cfg.pending)scheduler.now()});
+async function dailyCheck(){
+ if(!cfg.enabled||!cfg.clientId)return;
+ if(cfg.pending||cfg.lastDaily!==D.dayKey()){cfg.pending=true;saveCfg();await backupNow({reason:'daily'})}
+}
+if(window.__storageReady)window.__storageReady.then(()=>setTimeout(dailyCheck,2500)).catch(()=>{});
+function render(){
+ const el=document.getElementById('drivePanel');if(!el)return;
+ const path='Google Drive / '+D.FOLDER_NAME+' / ECL-backup-YYYY-MM-DD-HHmm.json';
+ el.innerHTML='<h3>النسخ التلقائي على Google Drive <span style="background:#e07a2f;color:#fff;border-radius:6px;padding:1px 8px;font-size:12px">ECL</span></h3>'+
+ '<p style="color:var(--gy)">المسار المميز لملفاتك: <b dir="ltr" style="unicode-bidi:embed">'+esc(path)+'</b><br>'+
+ 'المجلد: <b>'+esc(D.FOLDER_NAME)+'</b> — وبداخله ملف فهرس <b dir="ltr">'+D.INDEX_NAME+'</b> يشرح أنها نسخ برنامج Elshall Claude Edition. '+
+ 'الصلاحية المطلوبة <b dir="ltr">drive.file</b> فقط: يرى التطبيق ملفاته التي أنشأها، ولا يرى باقي Drive.</p>'+
+ '<div class=row><label style="flex:1;min-width:240px">Google Client ID<input id=drvClient dir=ltr value="'+esc(cfg.clientId)+'" placeholder="xxxx.apps.googleusercontent.com" autocomplete=off></label>'+
+ '<button class=btn onclick="driveSaveClient()">حفظ الإعداد</button>'+
+ '<label style="flex-direction:row;align-items:center;gap:6px"><input type=checkbox id=drvOn '+(cfg.enabled?'checked':'')+' onchange="driveToggle(this.checked)"> النسخ التلقائي</label></div>'+
+ '<div class=row><button class=btn onclick="driveConnect()">تسجيل دخول Google</button>'+
+ '<button class="btn s" onclick="driveBackupNow()">انسخ الآن</button>'+
+ '<button class="btn s" onclick="driveList()">عرض نسخ Drive والاستعادة</button>'+
+ '<button class="btn s" onclick="driveDisconnect()">قطع الاتصال</button></div>'+
+ '<p id=drvStatus class="'+(lastError?'err':'ok')+'">'+esc(statusText())+'</p>'+
+ '<div id=drvFiles>'+filesHtml()+'</div>'+candidateHtml()+
+ '<p style="color:var(--gy);font-size:12px">النسخ عند كل تغيير بعد تهدئة 15 ثانية، ومرة يوميًا عند الفتح إن وجد إنترنت. إن انتهت جلسة Google أو انقطع الإنترنت تبقى بياناتك المحلية محفوظة ويُستكمل النسخ لاحقًا. لا يعمل النسخ قبل إدخال Client ID وتسجيل الدخول من حسابك.</p>';
+}
+function filesHtml(){
+ if(!files.length)return '';
+ return '<div class=wrap><table><tr><th>الملف<th>التاريخ<th>الحجم<th></tr>'+files.map(f=>
+  '<tr><td dir=ltr style="text-align:left">'+esc(f.name)+'<td>'+esc(f.createdTime?new Date(f.createdTime).toLocaleString('ar-EG'):'')+
+  '<td>'+(f.size?Math.max(1,Math.round(f.size/1024))+' كيلوبايت':'')+
+  '<td><button class="btn s" onclick="drivePreview(\''+esc(f.id)+'\')">معاينة واستعادة</button></tr>').join('')+'</table></div>';
+}
+function candidateHtml(){
+ if(!candidate)return '';
+ const v=candidate.preview;
+ return '<div style="border:1px solid var(--gd);border-radius:10px;padding:10px;margin-top:8px"><b>معاينة الاستعادة</b>'+
+ '<p>الملف: <span dir=ltr>'+esc(candidate.name)+'</span><br>'+v.items+' صنف، '+v.invoices+' فاتورة، '+v.quotes+' عرض سعر، '+v.photos+' صورة. تم فحص القيود والمراجع والصور.</p>'+
+ '<p class=err>سيتم استبدال كل البيانات الحالية. قبل الاستبدال تُرفع نسخة أمان تلقائية ECL-safety-before-restore من بياناتك الحالية؛ إن فشل رفعها تتوقف الاستعادة.</p>'+
+ '<div class=row><button class=btn onclick="driveRestoreConfirm()">تأكيد الاستعادة</button>'+
+ '<button class="btn s" onclick="driveRestoreCancel()">إلغاء</button></div></div>';
+}
+function guard(){requireAction('backup')}
+window.driveRender=render;
+window.driveSaveClient=()=>{try{guard();const v=document.getElementById('drvClient').value.trim();
+ if(v&&!D.validClientId(v))throw Error('صيغة Client ID غير صحيحة؛ يجب أن ينتهي بـ .apps.googleusercontent.com');
+ if(v!==cfg.clientId){cfg.folderId='';cfg.folderName='';token=null;tokenExp=0}
+ cfg.clientId=v;saveCfg();lastError='';render();
+ if(window.__ui)__ui.toast(v?'تم حفظ Client ID؛ سجّل دخول Google للتفعيل':'تم مسح Client ID','ok');
+ }catch(e){lastError=e.message;render()}};
+window.driveToggle=on=>{try{guard();cfg.enabled=!!on;saveCfg();render();if(on)schedule()}catch(e){lastError=e.message;render()}};
+window.driveConnect=async()=>{try{guard();const el=document.getElementById('drvClient');
+ if(el&&el.value.trim()!==cfg.clientId)window.driveSaveClient();
+ if(!cfg.clientId)throw Error('أدخل Google Client ID أولًا');
+ cfg.enabled=true;saveCfg();await requestToken(true);await ensureFolder(true);
+ lastError='';render();await backupNow({manual:true,interactive:true,force:false});
+ }catch(e){lastError=e.message;render()}};
+window.driveBackupNow=async()=>{try{guard();await backupNow({manual:true,interactive:true,force:true})}catch(e){lastError=e.message;render()}};
+window.driveList=async()=>{try{guard();if(!cfg.clientId)throw Error('أدخل Google Client ID أولًا');
+ const folderId=await ensureFolder(true);files=await client.listBackups(folderId,true);lastError='';
+ if(!files.length)lastError='لا توجد نسخ ECL على Drive بعد؛ اضغط «انسخ الآن» أولًا.';
+ render()}catch(e){lastError=e.message;render()}};
+window.drivePreview=async id=>{try{guard();const f=files.find(x=>x.id===id);if(!f)throw Error('اختر ملفًا من القائمة');
+ const text=await client.downloadText(id,true);
+ if(text.length>180*1024*1024)throw Error('ملف النسخة أكبر من 180 ميجابايت');
+ let d;try{d=JSON.parse(text)}catch(e){throw Error('ملف النسخة ليس JSON صحيحًا')}
+ const preview=Features.validateBackup(d);
+ candidate={id,name:f.name,text,preview};lastError='';render();
+ }catch(e){candidate=null;lastError=e.message;render()}};
+window.driveRestoreCancel=()=>{candidate=null;render()};
+window.driveRestoreConfirm=async()=>{
+ if(!candidate||restoring)return;restoring=true;
+ const oldSnap=__snap(),oldMe=(typeof ME!=='undefined'&&ME)?ME.id:null;
+ try{guard();
+  /* نسخة أمان من الحالية على Drive قبل أي استبدال؛ فشلها يوقف الاستعادة */
+  await backupNow({manual:true,interactive:true,force:true,kind:'safety'});
+  let d=JSON.parse(candidate.text);const v=Features.validateBackup(d);
+  Eng.ens(d);Features.ensure(d);
+  db=d;if(typeof ME!=='undefined')ME=(db.users||[]).find(u=>u.id===oldMe)||null;
+  (db.audit=db.audit||[]).push({t:new Date().toISOString(),u:db.cur||'',doc:'RESTORE-DRIVE',desc:'استعادة من Google Drive: '+candidate.name+' — '+v.items+' صنف، '+v.invoices+' فاتورة'});
+  window.__driveSuppress=true;try{await save()}finally{window.__driveSuppress=false}
+  candidate=null;lastError='';files=[];
+  if(window.__ui)__ui.toast('تمت الاستعادة من Google Drive وحُفظت محليًا','ok');
+  go();
+ }catch(e){__restore(oldSnap);lastError='لم تتم الاستعادة: '+e.message;render()}
+ finally{restoring=false}
+};
+window.driveDisconnect=()=>{try{guard();
+ if(token&&window.google&&google.accounts&&google.accounts.oauth2)google.accounts.oauth2.revoke(token,()=>{});
+ token=null;tokenExp=0;cfg.enabled=false;saveCfg();lastError='';render();
+ if(window.__ui)__ui.toast('تم قطع اتصال Google Drive وإيقاف النسخ التلقائي','ok');
+ }catch(e){lastError=e.message;render()}};
+window.__drive={cfg:()=>Object.assign({},cfg),backupNow,schedule,dailyCheck,render,client,
+ _setToken:(t,exp)=>{token=t;tokenExp=exp||Date.now()+3600000},
+ _setCfg:p=>{Object.assign(cfg,p);saveCfg();render()}};
+})();
+}
 __askWrap();
 tab='home';$('#m').innerHTML='<p style="padding:24px;text-align:center">جارٍ فتح البيانات من IndexedDB…</p>';window.__storageReady.then(()=>go()).catch(e=>{$('#m').innerHTML='<div class=err style="padding:24px">تعذّر فتح البيانات: '+esc(e.message||e)+'</div>'});
 </script><script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')==0)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){r.update()}).catch(function(){});</script></body></html>
