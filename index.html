@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://www.googleapis.com https://accounts.google.com https://oauth2.googleapis.com; frame-src https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Elshall Claude Edition</title>
-<meta name="description" content="Elshall Claude Edition — برنامج محاسبي ومخزني لمحلات الدهانات"><meta name="application-name" content="Elshall Claude Edition"><link rel="manifest" href="manifest.webmanifest?v=claude-edition-2"><meta name="theme-color" content="#050505">
+<meta name="description" content="Elshall Claude Edition — برنامج محاسبي ومخزني لمحلات الدهانات"><meta name="application-name" content="Elshall Claude Edition"><link rel="manifest" href="manifest.webmanifest?v=claude-edition-3"><meta name="theme-color" content="#050505">
 <link rel="icon" href="icons/favicon.ico?v=claude-edition-1" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=claude-edition-1"><link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png?v=claude-edition-1"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=claude-edition-1">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Elshall Claude Edition"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1650,10 +1650,11 @@ window.phDelete=async id=>{if(!confirm('حذف صورة الفاتورة نها�
 })();
 /* ===== النسخ التلقائي على Google Drive — Elshall Claude Edition [ECL] =====
    صلاحية واحدة أضيق ما يمكن: drive.file (الملفات التي ينشئها التطبيق فقط).
-   لا Client ID ولا سر مدمج: يُدخل محمد Client ID من إعدادات Google Cloud الخاصة به.
+   Client ID الافتراضي قيمة عامة (ليس سرًا) ويمكن تغييره أو مسحه من الإعدادات؛ لا يوجد Client Secret في البرنامج.
    التوكن في الذاكرة فقط ولا يُحفظ؛ الإعدادات والمسار في localStorage منفصلة عن بيانات الحسابات. */
 const ElshallDrive=(()=>{
 'use strict';
+const DEFAULT_CLIENT_ID='446468740090-2jvm089jmoiqjtsjql597ls96d8g1go3.apps.googleusercontent.com';
 const SCOPE='https://www.googleapis.com/auth/drive.file';
 const CFG_KEY='elshall_drive_config_v1';
 const MARK='ECL';
@@ -1769,7 +1770,7 @@ function createClient(deps){
  }
  return{api,apiJson,findFolder,createFolder,uploadText,ensureIndex,listBackups,downloadText};
 }
-return{SCOPE,CFG_KEY,MARK,FOLDER_NAME,INDEX_NAME,INDEX_TEXT,DEBOUNCE_MS,stamp,dayKey,fileName,validClientId,hashText,createScheduler,createClient};
+return{DEFAULT_CLIENT_ID,SCOPE,CFG_KEY,MARK,FOLDER_NAME,INDEX_NAME,INDEX_TEXT,DEBOUNCE_MS,stamp,dayKey,fileName,validClientId,hashText,createScheduler,createClient};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=ElshallDrive;
 
@@ -1779,11 +1780,15 @@ if(typeof window!=='undefined'&&typeof document!=='undefined'){
 'use strict';
 const D=ElshallDrive;
 let cfg=loadCfg(),token=null,tokenExp=0,tokenClient=null,gisLoading=null,busy=false,lastError='',files=[],candidate=null,restoring=false;
-function loadCfg(){try{return Object.assign({clientId:'',enabled:false,folderId:'',folderName:'',lastBackupAt:'',lastFile:'',lastHash:'',lastDaily:'',pending:false},JSON.parse(localStorage.getItem(D.CFG_KEY)||'{}'))}catch(e){return{clientId:'',enabled:false,folderId:'',folderName:'',lastBackupAt:'',lastFile:'',lastHash:'',lastDaily:'',pending:false}}}
+function loadCfg(){const base={clientId:D.DEFAULT_CLIENT_ID,clientIdSet:false,enabled:false,folderId:'',folderName:'',lastBackupAt:'',lastFile:'',lastHash:'',lastDaily:'',pending:false};
+ try{const saved=JSON.parse(localStorage.getItem(D.CFG_KEY)||'{}'),cfg=Object.assign({},base,saved);
+  /* إعداد قديم بلا اختيار صريح: استخدم الافتراضي العام. المسح/التغيير الصريح يُحفظ بـ clientIdSet. */
+  if(!saved.clientIdSet&&!saved.clientId)cfg.clientId=D.DEFAULT_CLIENT_ID;
+  return cfg}catch(e){return base}}
 function saveCfg(){try{localStorage.setItem(D.CFG_KEY,JSON.stringify(cfg))}catch(e){}}
 function online(){return typeof navigator==='undefined'||navigator.onLine!==false}
 function statusText(){
- if(!cfg.clientId)return 'غير مفعّل بعد: أدخل Google Client ID من إعدادات Google Cloud الخاصة بك (الخطوات في ملف GOOGLE-DRIVE-SETUP-AR.md).';
+ if(!cfg.clientId)return 'غير مفعّل: Client ID فارغ. أعد إدخاله من الإعدادات أو امسح اختيارك لاستخدام الافتراضي.';
  if(!cfg.enabled)return 'موقوف. فعّل النسخ التلقائي وسجّل دخول Google.';
  if(busy)return 'جارٍ النسخ إلى Google Drive…';
  if(lastError)return lastError;
@@ -1878,7 +1883,7 @@ function render(){
  '<button class="btn s" onclick="driveDisconnect()">قطع الاتصال</button></div>'+
  '<p id=drvStatus class="'+(lastError?'err':'ok')+'">'+esc(statusText())+'</p>'+
  '<div id=drvFiles>'+filesHtml()+'</div>'+candidateHtml()+
- '<p style="color:var(--gy);font-size:12px">النسخ عند كل تغيير بعد تهدئة 15 ثانية، ومرة يوميًا عند الفتح إن وجد إنترنت. إن انتهت جلسة Google أو انقطع الإنترنت تبقى بياناتك المحلية محفوظة ويُستكمل النسخ لاحقًا. لا يعمل النسخ قبل إدخال Client ID وتسجيل الدخول من حسابك.</p>';
+ '<p style="color:var(--gy);font-size:12px">Client ID الظاهر افتراضي عام ويمكن تغييره أو مسحه من هنا. النسخ عند كل تغيير بعد تهدئة 15 ثانية، ومرة يوميًا عند الفتح إن وجد إنترنت. إن انتهت جلسة Google أو انقطع الإنترنت تبقى بياناتك المحلية محفوظة ويُستكمل النسخ لاحقًا. لا يعمل النسخ قبل تسجيل الدخول من حسابك.</p>';
 }
 function filesHtml(){
  if(!files.length)return '';
@@ -1901,7 +1906,7 @@ window.driveRender=render;
 window.driveSaveClient=()=>{try{guard();const v=document.getElementById('drvClient').value.trim();
  if(v&&!D.validClientId(v))throw Error('صيغة Client ID غير صحيحة؛ يجب أن ينتهي بـ .apps.googleusercontent.com');
  if(v!==cfg.clientId){cfg.folderId='';cfg.folderName='';token=null;tokenExp=0}
- cfg.clientId=v;saveCfg();lastError='';render();
+ cfg.clientId=v;cfg.clientIdSet=true;saveCfg();lastError='';render();
  if(window.__ui)__ui.toast(v?'تم حفظ Client ID؛ سجّل دخول Google للتفعيل':'تم مسح Client ID','ok');
  }catch(e){lastError=e.message;render()}};
 window.driveToggle=on=>{try{guard();cfg.enabled=!!on;saveCfg();render();if(on)schedule()}catch(e){lastError=e.message;render()}};
