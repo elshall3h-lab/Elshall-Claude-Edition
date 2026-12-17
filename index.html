@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://www.googleapis.com https://accounts.google.com https://oauth2.googleapis.com; frame-src https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Elshall Claude Edition</title>
-<meta name="description" content="Elshall Claude Edition — برنامج محاسبي ومخزني لمحلات الدهانات"><meta name="application-name" content="Elshall Claude Edition"><link rel="manifest" href="manifest.webmanifest?v=claude-edition-11"><meta name="theme-color" content="#050505">
+<meta name="description" content="Elshall Claude Edition — برنامج محاسبي ومخزني لمحلات الدهانات"><meta name="application-name" content="Elshall Claude Edition"><link rel="manifest" href="manifest.webmanifest?v=claude-edition-12"><meta name="theme-color" content="#050505">
 <link rel="icon" href="icons/favicon.ico?v=claude-edition-1" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=claude-edition-1"><link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png?v=claude-edition-1"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=claude-edition-1">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Elshall Claude Edition"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -324,9 +324,10 @@ label.isel-all input{width:19px;height:19px;margin:0;accent-color:#d6b964;cursor
 table.itbl tr.sel td{background:#3d2f14!important}
 .bulkbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:#241d10;border:1px solid rgba(214,185,100,.45);border-radius:12px;padding:6px 8px;margin:6px 0;font-size:.9em}
 .bulkbar .bulk-n{white-space:nowrap;color:#e6c35c}
-.bulkbar select{flex:1 1 130px;min-width:0;padding:7px 6px}
-.bulkbar .bulk-apply{padding:7px 14px;font-weight:800}
+.bulkbar select{flex:1 1 105px;min-width:0;padding:7px 6px}
+.bulkbar .bulk-apply{padding:7px 10px;font-weight:800}
 .bulkbar .bulk-x{padding:7px 10px}
+.bulkbar .bulk-del{padding:7px 10px;font-weight:800;background:#5a1d1d;border-color:rgba(255,120,120,.55);color:#ffb3b3}
 </style></head><body>
 <nav id="nav" hidden></nav><div class="app"><header class="top" id="top"></header><main id="m"></main><nav class="bar" id="bottomDrawer" aria-label="درج الرئيسية والصوت والاهتزاز"><button class="drawer-handle" id="drawerHandle" type="button" aria-expanded="false" aria-label="اسحب لفوق لفتح الرئيسية والصوت والاهتزاز"><span></span></button><button class="bt rp" id="bHome" type="button">الرئيسية<small>كل البوابات</small></button><button class="bt rp" id="bSound" type="button" aria-pressed="true">الصوت<small>يعمل</small></button><button class="bt rp" id="bHaptic" type="button" aria-pressed="true">الاهتزاز<small>يعمل</small></button></nav></div><div class="back" id="back"></div><section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle"></section><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -898,7 +899,9 @@ async function impPdfText(buf){
 }
 function impPriceText(text,companyHint){
  impBox();const rawLines=String(text||'').split(/\r?\n/).map(x=>cleanText(x,500)).filter(Boolean).slice(0,20000);
- let company=cleanText(companyHint,120).replace(/price|list|قائمة|أسعار|اسعار/gi,'').trim()||'متنوع';
+ let company=cleanText(companyHint,120).replace(/price|list|قائمة|أسعار|اسعار|[-_]/gi,' ').replace(/\b(19|20)\d{2}\b/g,' ').replace(/\s+/g,' ').trim()||'متنوع';
+ const compLine=rawLines.find(x=>/^(الشركة|شركة|التصنيف|تصنيف)\s*[:：]/i.test(x));
+ if(compLine)company=cleanText(compLine.replace(/^(الشركة|شركة|التصنيف|تصنيف)\s*[:：]\s*/i,''),120)||company;
  const first=rawLines.find(x=>!/^\d/.test(x)&&x.length<80&&!/price|قائمة|أسعار|اسعار/i.test(x));if(first&&company==='متنوع')company=first;
  const rows=[['الاسم','السعر','الوحدة','التصنيف']];
  for(const line of rawLines){
@@ -932,28 +935,35 @@ function impTarget(e,mode,it){
 function impCalc(o){
  o.create=[];o.update=[];o.same=0;
  for(const e of o.entries){
-  const it=db.items.find(i=>i.name.trim()===e.name&&(i.unit||'قطعة')===e.unit&&((i.cat||'متنوع')===e.cat));
+  let it=db.items.find(i=>i.name.trim()===e.name&&(i.unit||'قطعة')===e.unit&&((i.cat||'متنوع')===e.cat));
+  if(!it&&e.cat!=='متنوع'){const cands=db.items.filter(i=>i.name.trim()===e.name&&(i.unit||'قطعة')===e.unit&&(!i.cat||i.cat==='متنوع'));if(cands.length===1)it=cands[0]}
+  if(it&&e.cat==='متنوع'&&it.cat&&it.cat!=='متنوع')e={...e,cat:it.cat};
   const t=impTarget(e,o.mode,it);
   if(!it)o.create.push({...e,...t});
-  else if(it.ws===t.ws&&it.buy===t.buy&&it.rt===t.rt)o.same++;
+  else if(it.ws===t.ws&&it.buy===t.buy&&it.rt===t.rt&&(it.cat||'متنوع')===e.cat)o.same++;
   else o.update.push({id:it.id,name:e.name,unit:e.unit,cat:e.cat,from:it.ws,fromBuy:it.buy,fromRt:it.rt,...t});
  }
  return o;
 }
 function impRows(rows,source,hint){
  impBox();rows=(rows||[]).slice(0,20001);
- const h=(rows[0]||[]).map(x=>cleanText(x,80)),findCol=names=>h.findIndex(x=>names.includes(x));
- const cn=findCol(['الاسم','الصنف','اسم الصنف']),cu=findCol(['الوحدة']),cs=findCol(['حجم العبوة']),cc=findCol(['التصنيف','الشركة','اسم الشركة']),crt=findCol(['بيع','سعر البيع']);
- let cp=findCol(['السعر','سعر الشراء','سعر القائمة']);
- if(cp<0)cp=h.findIndex(x=>/سعر/.test(x)&&!/بيع/.test(x));
+ const normH=x=>cleanText(x,80).replace(/^\uFEFF/,'').replace(/[ً-ٰٟـ]/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/[()\[\]:：\-_/\\.]/g,' ').replace(/\s+/g,' ').trim().toLowerCase();
+ let hi=0,h=(rows[0]||[]).map(x=>cleanText(x,80));
+ for(let r=0;r<Math.min(rows.length,10);r++){const hh=(rows[r]||[]).map(normH);if(hh.some(x=>/الاسم|الصنف|item|name/.test(x))&&hh.some(x=>/سعر|price/.test(x))){hi=r;h=(rows[r]||[]).map(x=>cleanText(x,80));break}}
+ const hn=h.map(normH),findCol=names=>hn.findIndex(x=>names.includes(x)),findRe=re=>hn.findIndex(x=>re.test(x));
+ const cn=findCol(['الاسم','الصنف','اسم الصنف','item','item name','name','product']),cu=findCol(['الوحده','وحده','unit']),cs=findCol(['حجم العبوه','size']),crt=findCol(['بيع','سعر البيع','retail','sell price']);
+ let cc=findCol(['التصنيف','تصنيف','الشركه','شركه','اسم الشركه','التصنيف الشركه','الشركه المصنعه','الماركه','البراند','category','company','brand','manufacturer']);
+ if(cc<0)cc=findRe(/تصنيف|شرك|مارك|براند|category|company|brand/);
+ let cp=findCol(['السعر','سعر الشراء','سعر القائمه','price','list price','buy price']);
+ if(cp<0)cp=hn.findIndex(x=>/سعر|price/.test(x)&&!/بيع|retail|sell/.test(x));
  if(cn<0||cp<0)return $('#imp').innerHTML=`<p class=err>لم أجد عمود الاسم وعمود السعر. الأعمدة الموجودة: ${esc(h.join(' | '))}</p>`;
  const suggest=impSuggest(h[cp])||impSuggest(hint),mem=impModeMem();
  const o={entries:[],create:[],update:[],same:0,bad:[],source,col:h[cp],suggest,mode:suggest||mem||'list',modeSrc:suggest?'suggest':mem?'memory':'default'},seen=new Set();
- rows.slice(1).forEach((r,n)=>{
-  if(r.some(x=>String(x||'').length>1000))return o.bad.push([n+2,'(حقل طويل)','حقل أطول من 1000 حرف']);
+ rows.slice(hi+1).forEach((r,n)=>{
+  if(r.some(x=>String(x||'').length>1000))return o.bad.push([n+hi+2,'(حقل طويل)','حقل أطول من 1000 حرف']);
   const nm=cleanText(r[cn],300),sz=cs>-1?cleanText(r[cs],80):'',un=(cu>-1?cleanText(r[cu],80):'')||'قطعة',cat=(cc>-1?cleanText(r[cc],120):'')||'متنوع',pr=toMinor(r[cp]||''),rt=crt>-1?toMinor(r[crt]||''):null,full=sz?nm+' - '+sz:nm,key=(cat+'|'+full+'|'+un).toLowerCase();
-  if(!nm||pr===null)return o.bad.push([n+2,full||'(بدون اسم)','سعر غير صالح: '+cleanText(r[cp]||'فارغ',80)]);
-  if(seen.has(key))return o.bad.push([n+2,full,'صف مكرر بنفس التصنيف والوحدة']);seen.add(key);
+  if(!nm||pr===null)return o.bad.push([n+hi+2,full||'(بدون اسم)','سعر غير صالح: '+cleanText(r[cp]||'فارغ',80)]);
+  if(seen.has(key))return o.bad.push([n+hi+2,full,'صف مكرر بنفس التصنيف والوحدة']);seen.add(key);
   o.entries.push({name:full,unit:un,cat,price:pr,rt});
  });
  IMP=impCalc(o);impPreview();
@@ -1494,7 +1504,8 @@ function bulkBar(){
  if(!n&&!bulkUndo){bar.style.display='none';bar.innerHTML='';return}
  bar.style.display='flex';
  if(n){const cats=[...new Set(['متنوع',...lst('cat')])];
-  bar.innerHTML=`<b class=bulk-n>محدد ${n}</b><select id=bulkCat aria-label="التصنيف الجديد" onchange="bulkCatPick(this)"><option value="">— التصنيف الجديد —${cats.map(c=>`<option>${esc(c)}</option>`).join('')}<option value="__new">+ تصنيف جديد…</option></select><button class="btn bulk-apply" onclick="bulkApply()">تطبيق</button><button class="btn s bulk-x" onclick="bulkClear()" aria-label="إلغاء التحديد" title="إلغاء التحديد">✕</button>`}
+  bar.innerHTML=`<b class=bulk-n>محدد ${n}</b><select id=bulkCat aria-label="التصنيف الجديد" onchange="bulkCatPick(this)"><option value="">— التصنيف الجديد —${cats.map(c=>`<option>${esc(c)}</option>`).join('')}<option value="__new">+ تصنيف جديد…</option></select><button class="btn bulk-apply" onclick="bulkApply()">تطبيق</button><button class="btn bulk-del" onclick="bulkDelete()" title="حذف المجموعة المحددة">حذف</button><button class="btn s bulk-x" onclick="bulkClear()" aria-label="إلغاء التحديد" title="إلغاء التحديد">✕</button>`}
+ else if(bulkUndo.kind==='del')bar.innerHTML=`<span class=bulk-n>تم حذف ${bulkUndo.n} صنف${bulkUndo.kept?` · اتساب ${bulkUndo.kept} عليه حركات`:''}</span><button class="btn bulk-apply" onclick="bulkUndoFn()">تراجع</button><button class="btn s bulk-x" onclick="bulkUndoHide()" aria-label="إخفاء" title="إخفاء">✕</button>`;
  else bar.innerHTML=`<span class=bulk-n>تم تغيير تصنيف ${bulkUndo.n} صنف إلى «${esc(bulkUndo.cat)}»</span><button class="btn bulk-apply" onclick="bulkUndoFn()">تراجع</button><button class="btn s bulk-x" onclick="bulkUndoHide()" aria-label="إخفاء" title="إخفاء">✕</button>`;
 }
 window.bulkCatPick=sel=>{if(sel.value!=='__new')return;sel.value='';
@@ -1524,11 +1535,30 @@ window.bulkApply=async()=>{const sel=$('#bulkCat'),cat=sel?sel.value.trim():'';
   toast(`تم تغيير تصنيف ${ids.length} صنف إلى «${cat}»`,'ok');
  }catch(e){toast(e.message,'err')}};
 window.bulkUndoFn=async()=>{if(!bulkUndo)return;const snap=__snap();
- try{requireAction('import');
+ try{requireAction(bulkUndo.kind==='del'?'itemDelete':'import');
+  if(bulkUndo.kind==='del'){bulkUndo.removed.slice().sort((a,b)=>a.idx-b.idx).forEach(({idx,it})=>{if(!db.items.some(x=>x.id===it.id))db.items.splice(Math.min(idx,db.items.length),0,it)});
+   (db.audit=db.audit||[]).push({t:new Date().toISOString(),u:db.cur||'',doc:'BULKDEL',desc:'تراجع عن حذف '+bulkUndo.n+' صنف'});
+   await __persistOrRollback(snap);const n=bulkUndo.n;bulkUndo=null;items();toast(`تم التراجع ورجع ${n} صنف`,'ok');return}
   Object.entries(bulkUndo.prev).forEach(([id,cat])=>{const it=db.items.find(i=>i.id==id);if(it)it.cat=cat});
   (db.audit=db.audit||[]).push({t:new Date().toISOString(),u:db.cur||'',doc:'BULKCAT',desc:'تراجع عن تغيير تصنيف '+bulkUndo.n+' صنف'});
   await __persistOrRollback(snap);const n=bulkUndo.n;bulkUndo=null;items();
   toast(`تم التراجع عن تغيير تصنيف ${n} صنف`,'ok');
+ }catch(e){toast(e.message,'err')}};
+window.bulkDelete=async()=>{
+ const ids=[...ISEL].filter(id=>db.items.some(i=>i.id===id));if(!ids.length){ISEL.clear();items();return}
+ const used=id=>(db.moves||[]).some(m=>m.item==id)||['invoices','purchases','returns','transfers','adjusts','quotes'].some(k=>(db[k]||[]).some(d=>(d.lines||[]).some(l=>l.item==id)));
+ const del=ids.filter(id=>{const it=db.items.find(i=>i.id===id);return !used(id)&&(+it.stock||0)===0});
+ const kept=ids.length-del.length;
+ if(!confirm(`حذف ${del.length} صنف من المحدد (${ids.length}) نهائيًا؟${kept?`\n${kept} صنف عليه حركات أو رصيد أو عرض سعر — هيتساب ومش هيتحذف.`:''}\nتقدر تتراجع بعد الحذف.`))return;
+ if(!del.length){toast(`مفيش صنف قابل للحذف: ${kept} صنف عليه حركات أو رصيد`,'err');return}
+ const snap=__snap();
+ try{requireAction('itemDelete');
+  const removed=del.map(id=>({idx:db.items.findIndex(i=>i.id===id),it:db.items.find(i=>i.id===id)}));
+  db.items=db.items.filter(i=>!del.includes(i.id));
+  (db.audit=db.audit||[]).push({t:new Date().toISOString(),u:db.cur||'',doc:'BULKDEL',desc:`حذف جماعي ${del.length} صنف${kept?`، اتساب ${kept} عليه حركات`:''}`});
+  await __persistOrRollback(snap);
+  bulkUndo={kind:'del',removed,n:del.length,kept};ISEL.clear();items();
+  toast(`تم حذف ${del.length} صنف${kept?`، واتساب ${kept} عليه حركات أو رصيد`:''}`,'ok');
  }catch(e){toast(e.message,'err')}};
 wrapAfter('items',()=>{
  [...ISEL].forEach(id=>{if(!db.items.some(i=>i.id===id))ISEL.delete(id)});
