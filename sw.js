@@ -1,6 +1,6 @@
 // Elshall Claude Edition — Service Worker: ملفات البرنامج فقط، بلا بيانات مستخدم.
-const V='elshall-claude-edition-v13';
-const FILES=['./','index.html','manifest.webmanifest?v=claude-edition-13','icons/pwa-192.png?v=claude-edition-1','icons/pwa-512.png?v=claude-edition-1','icons/pwa-maskable-512.png?v=claude-edition-1','icons/favicon.ico?v=claude-edition-1','icons/favicon-32.png?v=claude-edition-1','icons/favicon-16.png?v=claude-edition-1','icons/apple-touch-icon.png?v=claude-edition-1'];
+const V='elshall-claude-edition-v14';
+const FILES=['./','index.html','manifest.webmanifest?v=claude-edition-14','icons/pwa-192.png?v=claude-edition-1','icons/pwa-512.png?v=claude-edition-1','icons/pwa-maskable-512.png?v=claude-edition-1','icons/favicon.ico?v=claude-edition-1','icons/favicon-32.png?v=claude-edition-1','icons/favicon-16.png?v=claude-edition-1','icons/apple-touch-icon.png?v=claude-edition-1'];
 const allowed=new Set(FILES.map(x=>new URL(x,self.registration.scope).href));
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
