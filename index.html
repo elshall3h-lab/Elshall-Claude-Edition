@@ -1,7 +1,7 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://www.googleapis.com https://accounts.google.com https://oauth2.googleapis.com; frame-src https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Elshall Claude Edition</title>
-<meta name="description" content="Elshall Claude Edition — برنامج محاسبي ومخزني لمحلات الدهانات"><meta name="application-name" content="Elshall Claude Edition"><link rel="manifest" href="manifest.webmanifest?v=claude-edition-14"><meta name="theme-color" content="#050505">
-<link rel="icon" href="icons/favicon.ico?v=claude-edition-1" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=claude-edition-1"><link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png?v=claude-edition-1"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=claude-edition-1">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Elshall Claude Edition"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes">
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://www.googleapis.com https://accounts.google.com https://oauth2.googleapis.com; frame-src https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>ELSHALL PAINT ERP</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a0908">
+<link rel="icon" href="icons/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--br:#4a2c1a;--br2:#33200f;--gd:#b8923a;--gd2:#d6b964;--iv:#f6f1e6;--cd:#fffdf8;--ch:#2a2622;--gy:#7b7467;--ln:#e5dcc6;--hd:#4a2c1a;--r:10px;--soft:rgba(184,146,58,.08);--hov:rgba(184,146,58,.15);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
@@ -1415,13 +1415,15 @@ async function toPdf(html,size){const R=await render(html,size),a4=size=='a4',pw
 const dl=(blob,name)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(a.href)},1500)};
 /* ---- نافذة الإجراءات ---- */
 let CUR=null;
+const biz=()=>{try{return (ST()&&ST().name)||'Elshall paints'}catch(e){return 'Elshall paints'}};
+const cap=t=>biz()+' — '+t;
 function build(type,key){const size=psz();
- if(type=='inv'){const i=db.invoices.find(x=>x.no==key),c=cuOf(i);return{title:'فاتورة بيع رقم '+i.no,file:'فاتورة-بيع-'+i.no,html:prInvoice(i,size),size,phone:c&&c.phone,view:`invView(${i.no})`,print:()=>pvOpen('inv',i.no)}}
- if(type=='pur'){const p=db.purchases.find(x=>x.no==key),u=suOf(p);return{title:'فاتورة شراء رقم '+p.no,file:'فاتورة-شراء-'+p.no,html:pPur(p,size),size,phone:u&&u.phone,view:`pinvView(${p.no})`,print:()=>openPaper(pPur(p,size),size)}}
- if(type=='quote'){const q=(db.quotes||[]).find(x=>x.no==key);if(!q)throw Error('عرض السعر غير موجود');const c=db.customers.find(x=>x.id==q.cust);return{title:'عرض سعر رقم '+q.no,file:'عرض-سعر-'+q.no,html:pQuote(q,size),size,phone:c&&c.phone,print:()=>openPaper(pQuote(q,size),size)}}
- if(type=='vou'){const v=db.vouchers.find(x=>x.no==key),c=vParty(v);return{title:VK_[v.kind]+' رقم '+v.no,file:'سند-'+v.no,html:prVoucher(v,size),size,phone:c&&c.phone,print:()=>pvOpen('vou',v.no)}}
+ if(type=='inv'){const i=db.invoices.find(x=>x.no==key),c=cuOf(i);return{title:'فاتورة بيع رقم '+i.no,caption:cap('فاتورة بيع رقم '+i.no),file:'فاتورة-بيع-'+i.no,html:prInvoice(i,size),size,phone:c&&c.phone,view:`invView(${i.no})`,print:()=>pvOpen('inv',i.no)}}
+ if(type=='pur'){const p=db.purchases.find(x=>x.no==key),u=suOf(p);return{title:'فاتورة شراء رقم '+p.no,caption:cap('فاتورة شراء رقم '+p.no),file:'فاتورة-شراء-'+p.no,html:pPur(p,size),size,phone:u&&u.phone,view:`pinvView(${p.no})`,print:()=>openPaper(pPur(p,size),size)}}
+ if(type=='quote'){const q=(db.quotes||[]).find(x=>x.no==key);if(!q)throw Error('عرض السعر غير موجود');const c=db.customers.find(x=>x.id==q.cust);return{title:'عرض سعر رقم '+q.no,caption:cap('عرض سعر رقم '+q.no),file:'عرض-سعر-'+q.no,html:pQuote(q,size),size,phone:c&&c.phone,print:()=>openPaper(pQuote(q,size),size)}}
+ if(type=='vou'){const v=db.vouchers.find(x=>x.no==key),c=vParty(v);return{title:VK_[v.kind]+' رقم '+v.no,caption:cap(VK_[v.kind]+' رقم '+v.no),file:'سند-'+v.no,html:prVoucher(v,size),size,phone:c&&c.phone,print:()=>pvOpen('vou',v.no)}}
  const sup=type=='sstm',c=(sup?db.suppliers:db.customers).find(x=>x.id==key);
- return{title:'كشف حساب: '+c.name,file:'كشف-حساب-'+c.name,html:pStm(c,sup,size),size,phone:c.phone,print:()=>openPaper(pStm(c,sup,size),size)}}
+ return{title:'كشف حساب: '+c.name,caption:cap('كشف حساب: '+c.name),file:'كشف-حساب-'+c.name,html:pStm(c,sup,size),size,phone:c.phone,print:()=>openPaper(pStm(c,sup,size),size)}}
 window.shareDoc=(type,key)=>{CUR=build(type,key);const me=CUR;let el=$('#act');if(!el){document.body.insertAdjacentHTML('beforeend','<div id=act class=actbg><div class=actbox></div></div>');el=$('#act');el.addEventListener('click',e=>{if(e.target===el)closeAct()});el.addEventListener('keydown',e=>{if(e.key==='Escape')closeAct()})}
  el.firstChild.innerHTML=`<h3 style="margin:4px 0 10px">${esc(me.title)}</h3><div class=actprev id=actprev>جاري تجهيز ملف PDF…</div>
  <div class=actgrid><button class=btn style="background:#25d366;color:#06210f" onclick="shWA()">إرسال واتساب (PDF)</button><button class=btn onclick="shShare()">مشاركة PDF</button><button class="btn s" onclick="shDl()">تنزيل PDF</button><button class="btn s" onclick="shPrint()">طباعة</button>${me.view?`<button class="btn s" onclick="closeAct();${me.view}">عرض الفاتورة كاملة</button>`:''}<button class="btn s" onclick="closeAct()" ${me.view?'':'style="grid-column:1/-1"'}>إغلاق</button></div>`;
@@ -1432,12 +1434,12 @@ const file=async()=>{const r=await CUR.ready;const safe=String(CUR.file||'مست
 window.shDl=async()=>{try{const f_=await file();dl(f_,f_.name)}catch(e){alert(e.message)}};
 window.shPrint=()=>{closeAct();CUR.print()};
 window.shShare=async()=>{try{const f_=await file();
- if(navigator.canShare&&navigator.canShare({files:[f_]}))await navigator.share({files:[f_],title:CUR.title});
+ if(navigator.canShare&&navigator.canShare({files:[f_]}))await navigator.share({files:[f_],text:CUR.caption||CUR.title});
  else{dl(f_,f_.name);alert('المشاركة المباشرة غير مدعومة في هذا المتصفح — تم تنزيل ملف PDF لترسله يدويًا')}}
  catch(e){if(e&&e.name==='AbortError')return;alert(e.message||'تعذّرت المشاركة')}};
 window.shWA=async()=>{try{const f_=await file();
- if(navigator.canShare&&navigator.canShare({files:[f_]})){await navigator.share({files:[f_],title:CUR.title});return}
- dl(f_,f_.name);const n=waNum(CUR.phone),u=(n?'https://wa.me/'+n:'https://wa.me/');if(!window.open(u,'_blank','noopener')&&!window.elshallDesktop)location.href=u;
+ if(navigator.canShare&&navigator.canShare({files:[f_]})){await navigator.share({files:[f_],text:CUR.caption||CUR.title});return}
+ dl(f_,f_.name);const n=waNum(CUR.phone),u=(n?'https://wa.me/'+n:'https://wa.me/')+'?text='+encodeURIComponent(CUR.caption||CUR.title);if(!window.open(u,'_blank','noopener')&&!window.elshallDesktop)location.href=u;
  if(window.__ui)__ui.toast('تم تنزيل ملف PDF — أرفقه في محادثة واتساب','ok')}
  catch(e){if(e&&e.name==='AbortError')return;alert(e.message||'تعذّر الإرسال')}};
 /* ---- بعد الحفظ: تظهر نافذة التصدير تلقائيًا ---- */
@@ -1526,7 +1528,7 @@ function deco(){const m=$('#m');if(!m)return;
   b.insertAdjacentHTML('afterend',` <button class=btn data-sh=1 onclick="${st}shareDoc('${mt[1]}',${mt[2]})">مشاركة</button>`);b.dataset.sh=1});
  if(tab==='dash')m.querySelectorAll('tr[onclick^="startEdit("]').forEach(r=>{const n=r.getAttribute('onclick').match(/\d+/)[0];r.setAttribute('onclick',`invView(${n},'dash()')`)})}
 new MutationObserver(deco).observe($('#m'),{childList:true});
-window.__share={toPdf,waNum,build,pQuote};
+window.__share={toPdf,waNum,build,pQuote,cap};
 })();
 /* ===== الوحدات والتصنيفات: قوائم منسدلة بزر + وشاشات إدارة ===== */
 (()=>{
@@ -1801,13 +1803,13 @@ window.home=()=>{$('#m').innerHTML='<div class="grid home-grid">'+GATES.map((g,i
 window.pref=()=>{$('#m').innerHTML=['sound','haptic'].map(p=>`<button class="gate rp" style="min-height:0;margin-bottom:10px;width:100%;flex-direction:row;justify-content:space-between;align-items:center;--acc:var(--gd)" type="button" data-p="${p}"><span><b>${p==='sound'?'صوت النقر':'الاهتزاز'}</b><br><small style="color:var(--gy)">${prefs[p]?'يعمل':'مكتوم'}</small></span><i class="sw ${prefs[p]?'on':''}"></i></button>`).join('')};
 
 /* ---- الشريط العلوي ---- */
-const logo='<img class="lg" src="icons/pwa-192.png?v=claude-edition-1" width="34" height="34" alt="" aria-hidden="true" style="border-radius:9px;object-fit:cover;display:block">';
+const logo='<svg class="lg" viewBox="0 0 1024 1024" width="34" height="34" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#2e1a0d"/><path d="M710 314A280 280 0 1 0 710 710" fill="none" stroke="#d6b964" stroke-width="96"/><path d="M372 340H640V396H436V484H600V540H436V628H640V684H372Z" fill="#d6b964"/><path d="M436 484H600V540H436Z" fill="#faf6ec"/></svg>';
 const TT={home:'',pref:'الصوت والاهتزاز',pal:'الألوان والهوية'};
 function title(){if(tab=='invd'||tab=='pinvd')return (tab=='invd'?'فاتورة بيع':'فاتورة شراء')+' رقم '+(window.__ivno?window.__ivno():'');if(tab=='rep')return repN[RP.t];if(tab=='stk')return sModes[SV.mode];if(tab=='vou')return vKind[VK];if(tab=='ret')return RD.kind=='sale'?'مرتجع بيع':'مرتجع شراء';if(tab in TT&&TT[tab])return TT[tab];return tabs[tab]||''}
 function top(){const h=tab==='home',nm=(db.settings&&db.settings.name)||'ELSHALL';
  const lk='<svg class="ic" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>',on=multiOn()&&ME,
  out=on?`<button class="ib rp" type="button" onclick="lockApp()" aria-label="${on?'قفل التطبيق':'قفل (غير مفعّل)'}" title="${on?'قفل — خروج ('+esc(ME.name)+')':'قفل التطبيق'}">${lk}</button>`:'';
- $('#top').innerHTML=(h?logo:`<button class="ib rp" type="button" data-nav="${({invd:'invs',pinvd:'pinvs'})[tab]||'home'}" aria-label="رجوع"><svg class="ic" viewBox="0 0 24 24">${IC.back}</svg></button>`)+`<h1>${h?esc(nm)+' <small style="font-size:11px;letter-spacing:.4px;color:#e07a2f;font-weight:800;white-space:nowrap">Claude Edition</small>':esc(title())}</h1>`+(h?`<span class="dt">${new Date().toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'})}</span>`:'')+out}
+ $('#top').innerHTML=(h?logo:`<button class="ib rp" type="button" data-nav="${({invd:'invs',pinvd:'pinvs'})[tab]||'home'}" aria-label="رجوع"><svg class="ic" viewBox="0 0 24 24">${IC.back}</svg></button>`)+`<h1>${h?esc(nm):esc(title())}</h1>`+(h?`<span class="dt">${new Date().toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'})}</span>`:'')+out}
 window.nav=top;
 window.lockApp=()=>{if(multiOn()){buzz(12);tick('tap');closeSheet();logout()}else{buzz([20,30,20]);tick('err');toast('القفل يعمل بعد تفعيل المستخدمين ورموز الدخول — فعّلها من الإعدادات','err');tab='set';go()}};
 window.go=function(){if(needLogin())return login();closeSheet(true);if(window.__drawer)window.__drawer.setOpen(false);if(tab!=='home'&&tab!=='pref'&&tab!=='pal'&&!cn(tab))tab=firstTab();top();window[tab]();if(tab==='home')$('#m').insertAdjacentHTML('beforeend',window.__engSig());$('#m').scrollTop=0;sync()};
@@ -2269,4 +2271,4 @@ window.__drive={cfg:()=>Object.assign({},cfg),backupNow,schedule,dailyCheck,rend
 }
 __askWrap();
 tab='home';$('#m').innerHTML='<p style="padding:24px;text-align:center">جارٍ فتح البيانات من IndexedDB…</p>';window.__storageReady.then(()=>go()).catch(e=>{$('#m').innerHTML='<div class=err style="padding:24px">تعذّر فتح البيانات: '+esc(e.message||e)+'</div>'});
-</script><script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')==0)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){r.update()}).catch(function(){});</script></body></html>
+</script><script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')==0)navigator.serviceWorker.register('sw.js').catch(function(){});</script></body></html>
