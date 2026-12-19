@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://www.googleapis.com https://accounts.google.com https://oauth2.googleapis.com; frame-src https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Elshall Claude Edition</title>
-<meta name="description" content="Elshall Claude Edition — برنامج محاسبي ومخزني لمحلات الدهانات"><meta name="application-name" content="Elshall Claude Edition"><link rel="manifest" href="manifest.webmanifest?v=claude-edition-15"><meta name="theme-color" content="#050505">
+<meta name="description" content="Elshall Claude Edition — برنامج محاسبي ومخزني لمحلات الدهانات"><meta name="application-name" content="Elshall Claude Edition"><link rel="manifest" href="manifest.webmanifest?v=claude-edition-18"><meta name="theme-color" content="#050505">
 <link rel="icon" href="icons/favicon.ico?v=claude-edition-1" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=claude-edition-1"><link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png?v=claude-edition-1"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=claude-edition-1">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Elshall Claude Edition"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -130,6 +130,8 @@ th{background:#2a2415;color:var(--gd2)}
 .actbox h3::before{display:none}
 .actpre{white-space:pre-wrap;word-break:break-word;background:var(--cd);border:1.5px solid var(--ln);border-radius:12px;padding:10px 12px;max-height:32vh;overflow:auto;font:13px/1.6 Cairo,'Noto Sans Arabic',Tahoma,sans-serif;margin:0;color:var(--ch)}
 .actgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.actkey{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.actico{width:30px;height:30px;object-fit:contain;flex:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
 @media print{.actbg{display:none!important}}
 @media print{#cf{display:none!important}}
 /* ===== تصميم الفاتورة المطبوعة ===== */
@@ -1383,7 +1385,7 @@ function pQuote(q,size){const t=Features.quoteTotals(q),c=db.customers.find(x=>x
  return wrap(size,hdr('عرض سعر',q.no)+meta([['التاريخ',esc(q.date)],['صالح حتى',esc(q.validUntil||'—')],['العميل',esc(c?c.name:(q.custName||'عميل نقدي'))],['الهاتف',esc(c&&c.phone?c.phone:'—')]])
  +`<table class=iv-tb><tr><th style="width:5%">#<th>الصنف<th>الكمية<th>السعر<th>الخصم<th>الإجمالي</tr>${q.lines.map((l,n)=>`<tr><td>${n+1}<td class=lf>${esc(itN(l.item))}<td>${l.qty}<td class=n>${f(l.price)}<td class=n>${f(l.disc||0)}<td class=n>${f(Eng.lineNet(l))}`).join('')}</table><div class=iv-bot><span></span>${tot(rows)}</div>${foot}`)}
 function openPaper(html,size){let el=$('#pv');if(!el){document.body.insertAdjacentHTML('beforeend','<div id=pv></div>');el=$('#pv')}
- el.style.display='block';el.innerHTML=`<div class=ctl><button class=btn onclick="window.print()">طباعة / PDF</button><button class="btn s" onclick="$('#pv').style.display='none'">إغلاق</button></div>${html}<style id=pgs>@page{size:${PG[size]||'A4'};margin:0}</style>`}
+ el.style.display='block';el.innerHTML=`<div class=ctl><button class="btn actkey" onclick="window.print()"><img class=actico src="icons/3d-printer.png?v=3" alt="">طباعة / PDF</button><button class="btn s" onclick="$('#pv').style.display='none'">إغلاق</button></div>${html}<style id=pgs>@page{size:${PG[size]||'A4'};margin:0}</style>`}
 const psz=()=>PV.size=='a5'?'a5':'a4';
 /* ---- مولّد PDF: يرسم الفاتورة كما تُطبع ثم يضعها في صفحات PDF ---- */
 async function render(html,size){
@@ -1426,7 +1428,7 @@ function build(type,key){const size=psz();
  return{title:'كشف حساب: '+c.name,caption:cap('كشف حساب: '+c.name),file:'كشف-حساب-'+c.name,html:pStm(c,sup,size),size,phone:c.phone,print:()=>openPaper(pStm(c,sup,size),size)}}
 window.shareDoc=(type,key)=>{CUR=build(type,key);const me=CUR;let el=$('#act');if(!el){document.body.insertAdjacentHTML('beforeend','<div id=act class=actbg><div class=actbox></div></div>');el=$('#act');el.addEventListener('click',e=>{if(e.target===el)closeAct()});el.addEventListener('keydown',e=>{if(e.key==='Escape')closeAct()})}
  el.firstChild.innerHTML=`<h3 style="margin:4px 0 10px">${esc(me.title)}</h3><div class=actprev id=actprev>جاري تجهيز ملف PDF…</div>
- <div class=actgrid><button class=btn style="background:#25d366;color:#06210f" onclick="shWA()">إرسال واتساب (PDF)</button><button class=btn onclick="shShare()">مشاركة PDF</button><button class="btn s" onclick="shDl()">تنزيل PDF</button><button class="btn s" onclick="shPrint()">طباعة</button>${me.view?`<button class="btn s" onclick="closeAct();${me.view}">عرض الفاتورة كاملة</button>`:''}<button class="btn s" onclick="closeAct()" ${me.view?'':'style="grid-column:1/-1"'}>إغلاق</button></div>`;
+ <div class=actgrid><button class="btn actkey" onclick="shWA()"><img class=actico src="icons/3d-whatsapp.png?v=3" alt="">إرسال واتساب (PDF)</button><button class="btn actkey" onclick="shShare()"><img class=actico src="icons/3d-share.png?v=3" alt="">مشاركة PDF</button><button class="btn s actkey" onclick="shDl()"><img class=actico src="icons/3d-pdf.png?v=3" alt="">تنزيل PDF</button><button class="btn s actkey" onclick="shPrint()"><img class=actico src="icons/3d-printer.png?v=3" alt="">طباعة</button>${me.view?`<button class="btn s" onclick="closeAct();${me.view}">عرض الفاتورة كاملة</button>`:''}<button class="btn s" onclick="closeAct()" ${me.view?'':'style="grid-column:1/-1"'}>إغلاق</button></div>`;
  el.classList.add('on');
  me.ready=toPdf(me.html,me.size).then(r=>{me.pdf=r;const pv=$('#actprev');if(pv&&CUR===me)pv.innerHTML=`<img alt="" src="${r.preview}">${r.pages>1?`<small>${r.pages} صفحات</small>`:''}`;return r}).catch(e=>{const pv=$('#actprev');if(pv&&CUR===me)pv.textContent='تعذّر تجهيز الملف: '+e.message;throw e})};
 window.closeAct=()=>{const e=$('#act');if(e)e.classList.remove('on')};
