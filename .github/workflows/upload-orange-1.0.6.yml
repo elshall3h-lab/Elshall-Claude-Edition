@@ -1,0 +1,27 @@
+name: رفع حزمة البرتقالي 1.0.6 إلى الإصدار
+
+# سير عمل مقروء: ينزّل حزمة البرتقالي 1.0.6 من Google Drive،
+# يتحقق من بصمتها SHA-256، ثم يرفعها أصلًا في إصدار v1.0.6.
+# لا يعمل إلا عند تعديل هذا الملف نفسه أو تشغيله يدويًا.
+
+on:
+  push:
+    paths:
+      - ".github/workflows/upload-orange-1.0.6.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: تنزيل الحزمة والتحقق من بصمتها
+        run: |
+          curl -fL --retry 3 -o Elshall-Claude-Edition-Portable-1.0.6.zip "https://drive.usercontent.google.com/download?id=1O6lFPZpaIkeopFYYCsF1rZOinAa0DDQi&export=download&confirm=t"
+          echo "0d80330b8a4745a73bb7d1cd7a86662bc59dd5da87633b0dc2d88c1f0b68835f  Elshall-Claude-Edition-Portable-1.0.6.zip" | sha256sum -c -
+      - name: رفع الحزمة إلى إصدار v1.0.6
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload v1.0.6 Elshall-Claude-Edition-Portable-1.0.6.zip --clobber --repo "$GITHUB_REPOSITORY"
