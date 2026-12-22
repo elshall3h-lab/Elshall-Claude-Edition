@@ -1,0 +1,34 @@
+name: نشر حزمة البرتقالي 1.0.7
+
+on:
+  push:
+    paths:
+      - ".github/workflows/upload-orange-1.0.7.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: تنزيل الحزمة والتحقق من بصمتها
+        run: |
+          curl -fL --retry 3 -o Elshall-Claude-Edition-Portable-1.0.7.zip "https://drive.usercontent.google.com/download?id=1pHE1UjGjPUDCkcUgKJllMstFmKGh6QMg&export=download&confirm=t"
+          echo "a619d89a65fb6d1f813ee26ad7b3f52ac5aaa6eea240273b8e37b660c72eaf7f  Elshall-Claude-Edition-Portable-1.0.7.zip" | sha256sum -c -
+      - name: تجهيز update.json
+        run: |
+          cat > update.json <<'JSON'
+          {"notes":"البرتقالي 1.0.7 — شارة رقم الإصدار أعلى البرنامج تتحول «تحديث» عند وجود تحديث جديد وضغطها يبدأ التحديث، مع إصلاح تأكيد التحديث والاستعادة والخروج، مفاتيح ذكية، فتح سريع، Electron 45.8.2","sha256":"a619d89a65fb6d1f813ee26ad7b3f52ac5aaa6eea240273b8e37b660c72eaf7f","url":"https://github.com/elshall3h-lab/Elshall-Claude-Edition/releases/download/v1.0.7/Elshall-Claude-Edition-Portable-1.0.7.zip","version":"1.0.7"}
+          JSON
+      - name: إنشاء إصدار v1.0.7 ورفع الأصول
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v1.0.7 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload v1.0.7 Elshall-Claude-Edition-Portable-1.0.7.zip update.json --clobber --repo "$GITHUB_REPOSITORY"
+            gh release edit v1.0.7 --latest --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create v1.0.7 Elshall-Claude-Edition-Portable-1.0.7.zip update.json --repo "$GITHUB_REPOSITORY" --target main --title "v1.0.7" --notes "إصدار v1.0.7 من Elshall Claude Edition — شارة رقم الإصدار تتحول «تحديث» عند وجود تحديث." --latest
+          fi
