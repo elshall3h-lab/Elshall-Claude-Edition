@@ -407,7 +407,18 @@ main#m{scroll-padding-bottom:calc(52px + var(--sab))}
 .app-version{display:inline-flex;align-items:center;vertical-align:middle;margin-inline:8px 2px;padding:1px 8px;border:1.5px solid rgba(224,122,47,.65);border-radius:999px;background:rgba(224,122,47,.13);color:#f0974a;font:800 11px/1.6 Cairo,sans-serif;letter-spacing:.3px;white-space:nowrap;direction:ltr;unicode-bidi:embed}
 button.app-version{cursor:pointer;min-height:36px;position:relative}button.app-version::after{content:'';position:absolute;inset:-6px -4px}
 button.app-version.has-update{background:#e07a2f;color:#fff;direction:rtl;font-size:12px}
-</style></head><body>
+</style>
+<style id="smart-keys-v22">
+.btn.smartkey,.bt.smartkey{width:44px;min-width:44px;height:44px;min-height:44px;padding:0!important;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;position:relative}
+.btn.smartkey svg,.bt.smartkey svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.btn.smartkey .actico{width:26px;height:26px;object-fit:contain}
+.btn.smartkey .sk-n{position:absolute;top:-6px;inset-inline-end:-6px;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:#e07a2f;color:#fff;font-size:11px;line-height:18px;text-align:center}
+.bt.smartkey{border-radius:14px}
+.bt.smartkey small{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.bt.smartkey[aria-pressed="false"]{opacity:.45}
+.btn.smartkey.sk-del{color:#ff8a7a}
+</style>
+</head><body>
 <nav id="nav" hidden></nav><div class="app"><header class="top" id="top"></header><main id="m"></main><nav class="bar" id="bottomDrawer" aria-label="درج الرئيسية والصوت والاهتزاز"><button class="drawer-handle" id="drawerHandle" type="button" aria-expanded="false" aria-label="اسحب لفوق لفتح الرئيسية والصوت والاهتزاز"><span></span></button><button class="bt rp" id="bHome" type="button">الرئيسية<small>كل البوابات</small></button><button class="bt rp" id="bSound" type="button" aria-pressed="true">الصوت<small>يعمل</small></button><button class="bt rp" id="bHaptic" type="button" aria-pressed="true">الاهتزاز<small>يعمل</small></button></nav></div><div class="back" id="back"></div><section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle"></section><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 const Eng=(()=>{
@@ -2313,7 +2324,7 @@ tab='home';$('#m').innerHTML='<p style="padding:24px;text-align:center">جارٍ
 <script>
 /* شارة إصدار البرتقالي فون: رقم صغير، و«تحديث» تاخد مكانه لحد ما يتم */
 (function(){
- var VERSION='v21', waiting=null, reloading=false;
+ var VERSION='v22', waiting=null, reloading=false;
  function badge(){
   var h1=document.querySelector('#top h1'); if(!h1) return null;
   var b=document.getElementById('appVersionBadge');
@@ -2336,6 +2347,63 @@ tab='home';$('#m').innerHTML='<p style="padding:24px;text-align:center">جارٍ
   }).catch(function(){});
   navigator.serviceWorker.addEventListener('controllerchange',function(){ if(reloading)return; reloading=true; location.reload(); });
  }
+})();
+</script>
+
+<script>
+/* مفاتيح أيقونات ذكية بلا كلمات — البرتقالي فون v22 */
+(function(){
+ const P={
+  plus:'<path d="M12 5v14M5 12h14"/>',check:'<path d="M4 12.5l5 5L20 6.5"/>',
+  x:'<path d="M6 6l12 12M18 6L6 18"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>',
+  pen:'<path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 013 3L8 19l-4 1z"/>',
+  back:'<path d="M9 5l7 7-7 7"/>',home:'<path d="M4 11l8-7 8 7M6 9v11h12V9M10 20v-6h4v6"/>',
+  vol:'<path d="M4 10v4h3l5 4V6l-5 4H4zM16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/>',
+  vib:'<rect x="9" y="3" width="6" height="18" rx="2"/><path d="M4 8v8M20 8v8M6.5 5v14M17.5 5v14"/>',
+  eye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+  dl:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',ul:'<path d="M12 15V4M7 8l5-5 5 5M5 20h14"/>',
+  refresh:'<path d="M20 12a8 8 0 11-2.3-5.6M20 3v5h-5"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',
+  unlock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 017.8-1.3"/>',
+  list:'<path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/>',
+  move:'<path d="M7 4v13M7 17l-3-3M7 17l3-3M17 20V7M17 7l-3 3M17 7l3 3"/>',
+  power:'<path d="M12 3v8M6.3 6.3a8 8 0 1011.4 0"/>',doc:'<path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/>',
+  conv:'<path d="M4 8h13M13 4l4 4-4 4M20 16H7M11 12l-4 4 4 4"/>',undo:'<path d="M9 14L4 9l5-5M4 9h9a7 7 0 017 7v1"/>',
+  enter:'<path d="M14 4h6v16h-6M3 12h11M10 8l4 4-4 4"/>',out:'<path d="M10 4H4v16h6M21 12H10M17 8l4 4-4 4"/>',
+  box:'<path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/>',calc:'<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/>'
+ };
+ const RULES=[
+  [/حذف|إلغاء الفاتورة/, 'trash'],[/تراجع/,'undo'],[/رجوع/,'back'],[/إغلاق|إلغاء/,'x'],
+  [/تعديل/,'pen'],[/حفظ|اعتماد|تأكيد|تطبيق/,'check'],[/إضافة|فاتورة جديدة|\+/,'plus'],
+  [/كشف|عرض|بيان/,'eye'],[/تنزيل|تصدير/,'dl'],[/استعادة|تحميل/,'ul'],[/تجهيز النسخة/,'box'],
+  [/إعادة فتح/,'unlock'],[/إقفال/,'lock'],[/تفعيل|إيقاف/,'power'],[/حركة/,'move'],
+  [/تحويل/,'conv'],[/دخول/,'enter'],[/خروج/,'out'],[/جرد/,'calc']
+ ];
+ function iconFor(t,id){
+   if(id==='bHome')return'home'; if(id==='bSound')return'vol'; if(id==='bHaptic')return'vib';
+   for(const [re,k] of RULES) if(re.test(t)) return k;
+   return 'list';
+ }
+ function convert(b){
+   if(b.dataset.sk) return;
+   if(b.closest('.gate')||b.classList.contains('app-version')||b.classList.contains('impdest-seg')||b.classList.contains('sw2')||b.classList.contains('drawer-handle'))return;
+   if(!b.classList.contains('btn')&&!b.classList.contains('bt'))return;
+   const t=(b.textContent||'').trim().replace(/\s+/g,' ');
+   if(!t||t==='+'&&b.querySelector('svg'))return;
+   const img=b.querySelector('img.actico');
+   const count=(t.match(/\((\d+)\)/)||[])[1];
+   b.dataset.sk='1'; b.classList.add('smartkey');
+   if(/حذف/.test(t))b.classList.add('sk-del');
+   if(!b.getAttribute('aria-label'))b.setAttribute('aria-label',t);
+   b.title=t;
+   const small=b.querySelector('small');
+   b.innerHTML=(img?img.outerHTML:'<svg viewBox="0 0 24 24" aria-hidden="true">'+P[iconFor(t,b.id)]+'</svg>')
+     +(count?'<span class="sk-n">'+count+'</span>':'')
+     +(small?small.outerHTML:'');
+ }
+ function scan(root){(root.querySelectorAll?root.querySelectorAll('button.btn,button.bt'):[]).forEach(convert)}
+ scan(document);
+ new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1){if(n.matches&&n.matches('button'))convert(n);scan(n)}})
+  .observe(document.body,{childList:true,subtree:true});
 })();
 </script>
 </body></html>
