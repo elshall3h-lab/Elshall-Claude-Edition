@@ -17,7 +17,7 @@ jobs:
         run: |
           file_id='1GnQfRriNM3uxJk7UHwsKnU9YUz1fDle_'
           file_name='Elshall-Claude-Edition-Portable-1.0.9.zip'
-          curl -L -o "$file_name" "https://drive.google.com/uc?export=download&id=${file_id}"
+          curl -L -o "$file_name" "https://drive.usercontent.google.com/download?id=${file_id}&export=download&confirm=t"
           ls -lh "$file_name"
           sha256sum "$file_name"
           echo "fe4e07378d262d315e103fc395334b38d3923e3bbaf4e4fa92a7bbb3f8774ae1  $file_name" | sha256sum -c -
