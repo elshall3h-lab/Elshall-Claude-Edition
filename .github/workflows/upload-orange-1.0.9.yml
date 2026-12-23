@@ -1,0 +1,54 @@
+name: Upload Orange Computer 1.0.9 Release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download Orange Computer 1.0.9 ZIP from Google Drive
+        run: |
+          file_id='1GnQfRriNM3uxJk7UHwsKnU9YUz1fDle_'
+          file_name='Elshall-Claude-Edition-Portable-1.0.9.zip'
+          curl -L -o "$file_name" "https://drive.google.com/uc?export=download&id=${file_id}"
+          ls -lh "$file_name"
+          sha256sum "$file_name"
+          echo "fe4e07378d262d315e103fc395334b38d3923e3bbaf4e4fa92a7bbb3f8774ae1  $file_name" | sha256sum -c -
+
+      - name: Create or update GitHub Release v1.0.9
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          file_name='Elshall-Claude-Edition-Portable-1.0.9.zip'
+          if gh release view v1.0.9 >/dev/null 2>&1; then
+            gh release upload v1.0.9 "$file_name" --clobber
+          else
+            gh release create v1.0.9 "$file_name" --title "Elshall Claude Edition 1.0.9" --notes "Orange Computer 1.0.9" --latest
+          fi
+
+      - name: Update update.json on main
+        run: |
+          size_bytes=$(stat -c%s 'Elshall-Claude-Edition-Portable-1.0.9.zip')
+          cat > update.json <<JSON
+          {
+            "latestVersion": "1.0.9",
+            "minVersion": "1.0.9",
+            "url": "https://github.com/elshall3h-lab/Elshall-Claude-Edition/releases/download/v1.0.9/Elshall-Claude-Edition-Portable-1.0.9.zip",
+            "sha256": "fe4e07378d262d315e103fc395334b38d3923e3bbaf4e4fa92a7bbb3f8774ae1",
+            "size_bytes": ${size_bytes},
+            "forceUpdate": false,
+            "notes": "Orange Computer 1.0.9"
+          }
+          JSON
+          cat update.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add update.json
+          git diff --cached --quiet || git commit -m "Update update.json to 1.0.9" && git push
