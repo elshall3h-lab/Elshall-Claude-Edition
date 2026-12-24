@@ -404,9 +404,12 @@ main#m{scroll-padding-bottom:calc(52px + var(--sab))}
  table.itbl td:nth-child(3){white-space:normal;overflow:visible;text-overflow:clip;line-height:1.35;overflow-wrap:anywhere;padding-block:10px!important}
 }
 
-.app-version{display:inline-flex;align-items:center;vertical-align:middle;margin-inline:8px 2px;padding:1px 8px;border:1.5px solid rgba(224,122,47,.65);border-radius:999px;background:rgba(224,122,47,.13);color:#f0974a;font:800 11px/1.6 Cairo,sans-serif;letter-spacing:.3px;white-space:nowrap;direction:ltr;unicode-bidi:embed}
-button.app-version{cursor:pointer;min-height:36px;position:relative}button.app-version::after{content:'';position:absolute;inset:-6px -4px}
-button.app-version.has-update{background:#e07a2f;color:#fff;direction:rtl;font-size:12px}
+.wrap table{width:100%;border-collapse:collapse;font-size:13px}
+.wrap th,.wrap td{padding:7px 4px;white-space:nowrap}
+nav.bar .bt .sk-label{font-size:11px;font-weight:700;line-height:1.2}
+nav.bar .bt small{display:none!important}
+nav.bar .bt{min-width:68px}
+nav.bar .bt .sk-label{font-size:12px}
 </style>
 <style id="smart-keys-v22">
 .btn.smartkey,.bt.smartkey{width:44px;min-width:44px;height:44px;min-height:44px;padding:0!important;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;position:relative}
@@ -936,9 +939,9 @@ $('#m').innerHTML=`${D.editNo?`<div class=row><b class=err>تعديل فاتور
 <div class="row"><label>التاريخ<input id=d value="${D.date}" inputmode=numeric style="width:110px" onchange="D.date=norm(this.value)"></label>
 <label>العميل<select id=c onchange="custChange(this.value)"><option value="">نقدي (بدون عميل)</option>${db.customers.map(c=>`<option value=${c.id} ${c.id==D.cust?'selected':''}>${esc(c.name)} — ${c.type=='rt'?'تجزئة':'جملة'}</option>`).join('')}</select></label>
 <label>المخزن<select onchange="D.wh=this.value">${whOpts(D.wh)}</select></label><label>الخزينة<select onchange="D.tr=this.value">${trOpts(D.tr)}</select></label><label>الدفع<select onchange="D.pay=this.value;$('#xp').value=D.pay=='cash'?'':0;tot()"><option value=cash ${D.pay=='cash'?'selected':''}>نقدي<option value=credit ${D.pay=='credit'?'selected':''}>آجل</select></label></div>
-<div class="row"><label style="flex:1;min-width:150px">الصنف<input id=q placeholder="بالاسم أو الكود" oninput="srch()" autocomplete=off></label>
-<label>الوحدة<input id=u size=5 readonly></label><label>الكمية<input id=qt inputmode=decimal style="width:70px"></label>
-<label>السعر <small id=ps style="color:var(--gd)"></small><input id=pr inputmode=decimal style="width:90px"></label><label>الخصم<input id=ds inputmode=decimal style="width:80px"></label>
+<div class="row"><label style="flex:2 1 190px;min-width:170px">الصنف<input id=q placeholder="بالاسم أو الكود" oninput="srch()" autocomplete=off></label>
+<label style="flex:0 1 78px">الوحدة<input id=u size=5 readonly></label><label style="flex:0 1 82px">الكمية<input id=qt inputmode=decimal style="width:70px"></label>
+<label style="flex:0 1 102px">السعر <small id=ps style="color:var(--gd)"></small><input id=pr inputmode=decimal style="width:90px"></label><label style="flex:0 1 92px">الخصم<input id=ds inputmode=decimal style="width:80px"></label>
 <button class=btn onclick="add()">إضافة</button></div><div id=pk></div><div id=er class=err></div>
 <div class=wrap><table><thead><tr><th>الصنف<th>الوحدة<th>الكمية<th>السعر<th>الخصم<th>الإجمالي<th>إجراءات</tr></thead><tbody id=tb></tbody></table></div>
 <div class=tot><label>الإجمالي<b id=tg></b></label><label>الخصم<input id=xd inputmode=decimal style="width:80px" value="${I.xd??''}" oninput="tot()"></label>
@@ -1313,12 +1316,13 @@ async function doLogin(){
  tab=firstTab();go();
 }
 function logout(){ME=null;db.cur='';go()}
-function set(){const s=ST(),m=multiOn();$('#m').innerHTML=`<h3>بيانات المنشأة (تظهر في الطباعة)</h3><div class=row><label>اسم المنشأة<input id=sn2 value="${esc(s.name)}"></label><label>الهاتف<input id=sp2 value="${esc(s.phone)}" inputmode=numeric></label><label>العنوان<input id=sa2 value="${esc(s.addr)}"></label><label>الرقم الضريبي<input id=st2 value="${esc(s.tax)}" inputmode=numeric></label><button class=btn onclick="setSave()">حفظ</button></div><span id=sm class=ok></span>
-<p style="color:var(--gy)">العملة: جنيه مصري (ج.م). تُحسب المبالغ بدقة القرش كأعداد صحيحة، والتقريب نصف لأعلى.</p><h3>إقفال الفترة المحاسبية</h3><p style="color:var(--gy)">يمنع أي ترحيل أو تعديل أو إلغاء بتاريخ حتى التاريخ المحدد. لا يُنشئ قيود إقفال للأرباح.</p><div class=row><label>مقفلة حتى تاريخ<input id=lk value="${db.lockDate||''}" placeholder="بدون إقفال" inputmode=numeric style="width:120px"></label><button class=btn onclick="lockSet()">حفظ الإقفال</button><button class="btn s" onclick="lockOff()">إعادة فتح كل الفترات</button></div><span id=lm></span>
-<h3>المستخدمون والصلاحيات</h3><p style="color:var(--gy)">الحماية على مستوى شاشات وإجراءات البرنامج، وبيانات المتصفح نفسها غير مشفّرة. الرمز الجديد 6–8 أرقام ويُحفظ بملح عشوائي وPBKDF2 عند توفر WebCrypto. الأدوار: مدير (كل شيء)، محاسب، كاشير (بيع وعروض وعملاء وسندات ومرتجع بيع)، أمين مخزن (أصناف ومخزون وشراء وصور).</p>
+function set(){const s=ST(),m=multiOn();$('#m').innerHTML=`<div class=row role=tablist aria-label="تخصصات الإعدادات">${[['biz','بيانات المنشأة'],['lock','إقفال الفترة'],['users','المستخدمون']].map((x,i)=>`<button class="specbtn" type=button data-specbtn=${x[0]} onclick="setSpec('${x[0]}')" style="flex:1;min-height:44px;border-radius:12px;border:1px solid var(--ln);background:#1b1814;color:var(--ch);font:inherit;font-weight:800;${i?'':'outline:2px solid var(--gd)'}">${x[1]}</button>`).join('')}</div><div data-spec=biz><h3>بيانات المنشأة (تظهر في الطباعة)</h3><div class=row><label>اسم المنشأة<input id=sn2 value="${esc(s.name)}"></label><label>الهاتف<input id=sp2 value="${esc(s.phone)}" inputmode=numeric></label><label>العنوان<input id=sa2 value="${esc(s.addr)}"></label><label>الرقم الضريبي<input id=st2 value="${esc(s.tax)}" inputmode=numeric></label><button class=btn onclick="setSave()">حفظ</button></div><span id=sm class=ok></span>
+<p style="color:var(--gy)">العملة: جنيه مصري (ج.م). تُحسب المبالغ بدقة القرش كأعداد صحيحة، والتقريب نصف لأعلى.</p></div><div data-spec=lock hidden><h3>إقفال الفترة المحاسبية</h3><p style="color:var(--gy)">يمنع أي ترحيل أو تعديل أو إلغاء بتاريخ حتى التاريخ المحدد. لا يُنشئ قيود إقفال للأرباح.</p><div class=row><label>مقفلة حتى تاريخ<input id=lk value="${db.lockDate||''}" placeholder="بدون إقفال" inputmode=numeric style="width:120px"></label><button class=btn onclick="lockSet()">حفظ الإقفال</button><button class="btn s" onclick="lockOff()">إعادة فتح كل الفترات</button></div><span id=lm></span>
+</div><div data-spec=users hidden><h3>المستخدمون والصلاحيات</h3><p style="color:var(--gy)">الحماية على مستوى شاشات وإجراءات البرنامج، وبيانات المتصفح نفسها غير مشفّرة. الرمز الجديد 6–8 أرقام ويُحفظ بملح عشوائي وPBKDF2 عند توفر WebCrypto. الأدوار: مدير (كل شيء)، محاسب، كاشير (بيع وعروض وعملاء وسندات ومرتجع بيع)، أمين مخزن (أصناف ومخزون وشراء وصور).</p>
 <div class=row><label>الاسم<input id=un></label><label>الدور<select id=ur>${Object.entries(ROLES).map(([k,v])=>`<option value=${k}>${v[1]}`).join('')}</select></label><label>الرمز (6–8 أرقام)<input id=up type=password inputmode=numeric style="width:100px"></label><button class=btn onclick="uAdd()">إضافة مستخدم</button></div>
 <div class=wrap><table><tr><th>المستخدم<th>الدور<th></tr>${db.users.map(u=>`<tr><td>${esc(u.name)}<td>${ROLES[u.role][1]}<td><button class="btn s" onclick="uDel(${u.id})">حذف</button></tr>`).join('')}</table></div>
-<div class=row style="margin-top:8px"><label style="flex-direction:row;align-items:center;gap:6px"><input type=checkbox ${s.multi?'checked':''} onchange="multiToggle(this.checked)">تفعيل تعدد المستخدمين (يطلب الدخول عند فتح البرنامج)</label></div><span id=um class=err></span><div id=drivePanel></div>`;if(window.driveRender)setTimeout(driveRender,0)}
+<div class=row style="margin-top:8px"><label style="flex-direction:row;align-items:center;gap:6px"><input type=checkbox ${s.multi?'checked':''} onchange="multiToggle(this.checked)">تفعيل تعدد المستخدمين (يطلب الدخول عند فتح البرنامج)</label></div><span id=um class=err></span></div>`}
+window.setSpec=k=>{document.querySelectorAll('[data-spec]').forEach(e=>e.hidden=e.dataset.spec!==k);document.querySelectorAll('[data-specbtn]').forEach(b=>b.style.outline=b.dataset.specbtn===k?'2px solid var(--gd)':'')};
 async function setSave(){const snap=__snap();try{requireAction('settings');db.settings={...ST(),name:$('#sn2').value.trim().slice(0,300)||'ELSHALL',phone:$('#sp2').value.trim().slice(0,60),addr:$('#sa2').value.trim().slice(0,500),tax:$('#st2').value.trim().slice(0,60)};await __persistOrRollback(snap);$('#sm').textContent='تم الحفظ'}catch(e){$('#sm').className='err';$('#sm').textContent=e.message}}
 async function lockSet(){const snap=__snap();try{requireAction('settings');Eng.setLock(db,norm($('#lk').value));await __persistOrRollback(snap);$('#lm').className='ok';$('#lm').textContent=db.lockDate?'الفترة مقفلة حتى '+db.lockDate:'لا توجد فترة مقفلة'}catch(e){$('#lm').className='err';$('#lm').textContent=e.message}}
 async function lockOff(){if(!confirm('إعادة فتح كل الفترات تسمح بالتعديل على الماضي. متابعة؟'))return;const snap=__snap();try{requireAction('settings');Eng.setLock(db,'');await __persistOrRollback(snap);set()}catch(e){alert(e.message)}}
@@ -1803,7 +1807,7 @@ const GATES=[
  ['الأرباح','rep',REP('profit')],
  ['المخزون','rep',REP('stock')]]},
 {n:'الإعدادات',d:'المنشأة والمستخدمون والنسخ',c:'#d4c9b0',i:IC.gear,it:[
- ['بيانات المنشأة والإقفال والمستخدمون','set',S('set')],
+ ['بيانات المنشأة','set',S('set')],
  ['النسخ الاحتياطي','bak',S('bak')],
  ['الصوت والاهتزاز','pref',S('pref')],
  ['الألوان والهوية','pal',S('pal')]]}
@@ -1833,7 +1837,7 @@ function viz(d){const lbl=d.l?`<div class="lbl ${d.w?'warn':''}">${esc(d.l)}</di
 
 /* ---- الشاشات الجديدة: الرئيسية والصوت ---- */
 window.home=()=>{$('#m').innerHTML='<div class="grid home-grid">'+GATES.map((g,i)=>visible(g).length?`<button class="gate rp" type="button" data-g="${i}" aria-haspopup="dialog" style="--acc:${g.c}"><span class="g-head"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true">${g.i}</svg></span><span class="g-name">${g.n}</span></span><span class="g-desc">${g.d}</span><span class="live">${viz(live(i))}</span></button>`:'').join('')+'</div>'};
-window.pref=()=>{$('#m').innerHTML=['sound','haptic'].map(p=>`<button class="gate rp" style="min-height:0;margin-bottom:10px;width:100%;flex-direction:row;justify-content:space-between;align-items:center;--acc:var(--gd)" type="button" data-p="${p}"><span><b>${p==='sound'?'صوت النقر':'الاهتزاز'}</b><br><small style="color:var(--gy)">${prefs[p]?'يعمل':'مكتوم'}</small></span><i class="sw ${prefs[p]?'on':''}"></i></button>`).join('')};
+window.pref=()=>{$('#m').innerHTML=['sound','haptic'].map(p=>`<button class="gate rp" style="min-height:0;margin-bottom:10px;width:100%;flex-direction:row;justify-content:space-between;align-items:center;--acc:var(--gd)" type="button" data-p="${p}"><span><b>${p==='sound'?'صوت النقر':'الاهتزاز'}</b><br><small style="color:var(--gy)">${prefs[p]?'مفعّل':'مكتوم'}</small></span><i class="sw ${prefs[p]?'on':''}"></i></button>`).join('')};
 
 /* ---- الشريط العلوي ---- */
 const logo='<svg class="lg" viewBox="0 0 1024 1024" width="34" height="34" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#2e1a0d"/><path d="M710 314A280 280 0 1 0 710 710" fill="none" stroke="#d6b964" stroke-width="96"/><path d="M372 340H640V396H436V484H600V540H436V628H640V684H372Z" fill="#d6b964"/><path d="M436 484H600V540H436Z" fill="#faf6ec"/></svg>';
@@ -1842,11 +1846,11 @@ function title(){if(tab=='invd'||tab=='pinvd')return (tab=='invd'?'فاتورة 
 function top(){const h=tab==='home',nm=(db.settings&&db.settings.name)||'ELSHALL';
  const lk='<svg class="ic" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>',on=multiOn()&&ME,
  out=on?`<button class="ib rp" type="button" onclick="lockApp()" aria-label="${on?'قفل التطبيق':'قفل (غير مفعّل)'}" title="${on?'قفل — خروج ('+esc(ME.name)+')':'قفل التطبيق'}">${lk}</button>`:'';
- $('#top').innerHTML=(h?logo:`<button class="ib rp" type="button" data-nav="${({invd:'invs',pinvd:'pinvs'})[tab]||'home'}" aria-label="رجوع"><svg class="ic" viewBox="0 0 24 24">${IC.back}</svg></button>`)+`<h1>${h?esc(nm):esc(title())}</h1>`+(h?`<span class="dt">${new Date().toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'})}</span>`:'')+out}
+ $('#top').innerHTML=(h?logo:`<button class="ib rp" type="button" data-nav="${({invd:'invs',pinvd:'pinvs'})[tab]||'home'}" aria-label="رجوع"><svg class="ic" viewBox="0 0 24 24">${IC.back}</svg></button>`)+`<h1>${h?esc(nm):esc(title())}</h1>`+(h?`<span class="dt">${new Date().toLocaleDateString('ar-EG-u-nu-latn',{weekday:'long',day:'numeric',month:'long'})}</span>`:'')+out}
 window.nav=top;
 window.lockApp=()=>{if(multiOn()){buzz(12);tick('tap');closeSheet();logout()}else{buzz([20,30,20]);tick('err');toast('القفل يعمل بعد تفعيل المستخدمين ورموز الدخول — فعّلها من الإعدادات','err');tab='set';go()}};
 window.go=function(){if(needLogin())return login();closeSheet(true);if(window.__drawer)window.__drawer.setOpen(false);if(tab!=='home'&&tab!=='pref'&&tab!=='pal'&&!cn(tab))tab=firstTab();top();window[tab]();if(tab==='home')$('#m').insertAdjacentHTML('beforeend',window.__engSig());$('#m').scrollTop=0;sync()};
-const sync=()=>{const s=$('#bSound'),h=$('#bHaptic');s.setAttribute('aria-pressed',prefs.sound);s.lastChild.textContent=prefs.sound?'يعمل':'مكتوم';h.setAttribute('aria-pressed',prefs.haptic);h.lastChild.textContent=prefs.haptic?'يعمل':'مكتوم'};
+const sync=()=>{const s=$('#bSound'),h=$('#bHaptic');s.setAttribute('aria-pressed',prefs.sound);s.lastChild.textContent=prefs.sound?'مفعّل':'مكتوم';h.setAttribute('aria-pressed',prefs.haptic);h.lastChild.textContent=prefs.haptic?'مفعّل':'مكتوم'};
 new MutationObserver(()=>{top()}).observe($('#m'),{childList:true});
 
 /* ---- لوحة الأقسام ---- */
@@ -1974,7 +1978,7 @@ $('#m').innerHTML=`<div class=row><label style="flex:1;min-width:170px">بحث �
 <div class=row><label style="flex:1;min-width:200px">ملاحظة<input id=phn value="${esc(PH.note)}" oninput="PH.note=this.value"></label>
 <label class=btn style="display:inline-flex;align-items:center;justify-content:center;cursor:pointer">تصوير / رفع صورة<input id=phf type=file accept="image/jpeg,image/png,image/webp" capture="environment" style="display:none" onchange="phUpload(this)"></label></div>
 <p style="color:var(--gy)">الحد الأقصى للملف الأصلي 12 ميجابايت. تُضغط الصورة تلقائيًا إلى عرض أقصى 1600 بكسل وحجم مستهدف لا يتجاوز 950 كيلوبايت. إجمالي الصور الحالي ${(total/1048576).toFixed(2)} من 120 ميجابايت.</p>
-<div id=pher class=err></div><div class="ph-grid">${list.map(p=>{const u=db.suppliers.find(s=>s.id===p.supplierId);return`<article class=ph-card><img src="${/^data:image\/(jpeg|png|webp);base64,/.test(p.dataUrl||'')?p.dataUrl:''}" alt="${esc(p.title||'صورة فاتورة')}" onclick="phView(${p.id})"><div><b>${esc(p.title||'صورة فاتورة')}</b><br><small>${u?esc(u.name):'بدون مورد'}${p.purchaseNo?' — شراء رقم '+p.purchaseNo:''}${p.docRef?' — '+esc(p.docRef):''}<br>${new Date(p.createdAt).toLocaleDateString('ar-EG')} — ${Math.round((p.bytes||0)/1024)} كيلوبايت</small>${p.note?`<p>${esc(p.note)}</p>`:''}<div class=row><button class="btn s" onclick="phView(${p.id})">معاينة</button><button class="btn s" onclick="phEdit(${p.id})">تعديل البيانات</button><button class="btn s" onclick="phDelete(${p.id})">حذف</button></div></div></article>`}).join('')||'<p>لا توجد صور فواتير بعد</p>'}</div>`;
+<div id=pher class=err></div><div class="ph-grid">${list.map(p=>{const u=db.suppliers.find(s=>s.id===p.supplierId);return`<article class=ph-card><img src="${/^data:image\/(jpeg|png|webp);base64,/.test(p.dataUrl||'')?p.dataUrl:''}" alt="${esc(p.title||'صورة فاتورة')}" onclick="phView(${p.id})"><div><b>${esc(p.title||'صورة فاتورة')}</b><br><small>${u?esc(u.name):'بدون مورد'}${p.purchaseNo?' — شراء رقم '+p.purchaseNo:''}${p.docRef?' — '+esc(p.docRef):''}<br>${new Date(p.createdAt).toLocaleDateString('ar-EG-u-nu-latn')} — ${Math.round((p.bytes||0)/1024)} كيلوبايت</small>${p.note?`<p>${esc(p.note)}</p>`:''}<div class=row><button class="btn s" onclick="phView(${p.id})">معاينة</button><button class="btn s" onclick="phEdit(${p.id})">تعديل البيانات</button><button class="btn s" onclick="phDelete(${p.id})">حذف</button></div></div></article>`}).join('')||'<p>لا توجد صور فواتير بعد</p>'}</div>`;
 const s=$('#phq');if(s&&PH.q){s.focus();s.setSelectionRange(s.value.length,s.value.length)}};
 async function compress(file){if(file.size>Features.MAX_PHOTO_BYTES)throw Error('الصورة الأصلية أكبر من 12 ميجابايت');
  if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw Error('نوع الصورة غير مدعوم هنا؛ استخدم JPG أو PNG أو WebP. صور HEIC/SVG لا تُقبل.');
@@ -2156,7 +2160,7 @@ function statusText(){
  if(lastError)return lastError;
  if(cfg.pending&&!online())return 'في انتظار الإنترنت: توجد تغييرات لم تُنسخ بعد، وبياناتك المحلية محفوظة.';
  if(cfg.pending)return 'توجد تغييرات في انتظار النسخ التلقائي.';
- if(cfg.lastBackupAt)return 'آخر نسخة ناجحة: '+new Date(cfg.lastBackupAt).toLocaleString('ar-EG')+(cfg.lastFile?' — '+cfg.lastFile:'');
+ if(cfg.lastBackupAt)return 'آخر نسخة ناجحة: '+new Date(cfg.lastBackupAt).toLocaleString('ar-EG-u-nu-latn')+(cfg.lastFile?' — '+cfg.lastFile:'');
  return 'مفعّل، ولم تُرفع نسخة بعد.';
 }
 function loadGis(){
@@ -2209,7 +2213,7 @@ async function backupNow(opts){
   const folderId=await ensureFolder(!!opts.interactive);
   const name=D.fileName(opts.kind);
   const up=await client.uploadText(folderId,name,text,'application/json',
-   'نسخة احتياطية ['+D.MARK+'] من برنامج Elshall Claude Edition — '+new Date().toLocaleString('ar-EG'),!!opts.interactive);
+   'نسخة احتياطية ['+D.MARK+'] من برنامج Elshall Claude Edition — '+new Date().toLocaleString('ar-EG-u-nu-latn'),!!opts.interactive);
   cfg.lastBackupAt=new Date().toISOString();cfg.lastFile=up.name||name;cfg.lastHash=hash;
   cfg.pending=false;cfg.lastDaily=D.dayKey();saveCfg();
   if(window.__ui)__ui.toast('تم النسخ إلى Google Drive: '+cfg.lastFile,'ok');
@@ -2250,7 +2254,7 @@ function render(){
 function filesHtml(){
  if(!files.length)return '';
  return '<div class=wrap><table><tr><th>الملف<th>التاريخ<th>الحجم<th></tr>'+files.map(f=>
-  '<tr><td dir=ltr style="text-align:left">'+esc(f.name)+'<td>'+esc(f.createdTime?new Date(f.createdTime).toLocaleString('ar-EG'):'')+
+  '<tr><td dir=ltr style="text-align:left">'+esc(f.name)+'<td>'+esc(f.createdTime?new Date(f.createdTime).toLocaleString('ar-EG-u-nu-latn'):'')+
   '<td>'+(f.size?Math.max(1,Math.round(f.size/1024))+' كيلوبايت':'')+
   '<td><button class="btn s" onclick="drivePreview(\''+esc(f.id)+'\')">معاينة واستعادة</button></tr>').join('')+'</table></div>';
 }
@@ -2324,7 +2328,7 @@ tab='home';$('#m').innerHTML='<p style="padding:24px;text-align:center">جارٍ
 <script>
 /* شارة إصدار البرتقالي فون: رقم صغير، و«تحديث» تاخد مكانه لحد ما يتم */
 (function(){
- var VERSION='v22', waiting=null, reloading=false;
+ var VERSION='v23', waiting=null, reloading=false;
  function badge(){
   var h1=document.querySelector('#top h1'); if(!h1) return null;
   var b=document.getElementById('appVersionBadge');
@@ -2396,8 +2400,9 @@ tab='home';$('#m').innerHTML='<p style="padding:24px;text-align:center">جارٍ
    if(!b.getAttribute('aria-label'))b.setAttribute('aria-label',t);
    b.title=t;
    const small=b.querySelector('small');
+   const lbl=b.classList.contains('bt')?'<span class="sk-label">'+({bHome:'الرئيسية',bSound:'الصوت',bHaptic:'الاهتزاز'}[b.id]||t.split(' ')[0])+'</span>':'';
    b.innerHTML=(img?img.outerHTML:'<svg viewBox="0 0 24 24" aria-hidden="true">'+P[iconFor(t,b.id)]+'</svg>')
-     +(count?'<span class="sk-n">'+count+'</span>':'')
+     +lbl+(count?'<span class="sk-n">'+count+'</span>':'')
      +(small?small.outerHTML:'');
  }
  function scan(root){(root.querySelectorAll?root.querySelectorAll('button.btn,button.bt'):[]).forEach(convert)}
